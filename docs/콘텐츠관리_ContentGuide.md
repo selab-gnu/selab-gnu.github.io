@@ -5,13 +5,13 @@ AI 작업 규칙은 루트 `AGENTS.md`, 파일별 위치는 `data/README.md`를 
 
 ## 먼저 알아둘 현재 구조
 
-로그인과 Firebase 연동은 아직 제거하지 않았습니다. 논문·홈·멤버는 정적 자료를
+홈페이지 로그인과 온라인 관리자 화면은 종료했습니다. Firebase 공개 조회는 유지합니다. 논문·홈·멤버는 정적 자료를
 먼저 보여주고 Firebase의 저장된 내용을 반영할 수 있습니다. 뉴스는 저장소 기사와
 Firebase 게시물을 병합하며 같은 기사는 관리자 저장본을 우선합니다. 갤러리는
 Firebase `galleryItems`, 개별 멤버는 `memberProfiles`에 저장됩니다.
 
 따라서 GitHub 수정만으로 모든 최신 데이터가 바뀐다고 가정하지 마세요.
-관리자에서 수정할지 저장소에서 수정할지 먼저 결정하고, 공개 화면까지 확인하세요.
+저장소 변경이 실제로 반영되는지 공개 화면까지 확인하세요. 클라우드가 우선하는 항목은 먼저 최신 데이터를 이관해야 합니다.
 완전 정적 전환은 최신 데이터와 사진의 백업·이관 후 별도 작업으로 진행해야 합니다.
 
 ## 논문 추가·수정 / Publications
@@ -44,7 +44,7 @@ Firebase `galleryItems`, 개별 멤버는 `memberProfiles`에 저장됩니다.
 - 정적 소개 원본: `data/멤버와기존페이지_Sections.json`의 Members 항목.
   과거 페이지 자료도 있으므로 파일 전체를 멤버 목록으로 교체하지 마세요.
 - 개별 공개 저장본: Firebase `memberProfiles`. 현재 사용 중인 개별 저장본이 있으면
-  관리자에서 대상 멤버를 수정해야 합니다. 오래된 정적 소개로 최신 프로필을 덮어쓰지 마세요.
+  최신 데이터를 백업·이관해야 합니다. 기존 온라인 편집 화면은 종료했습니다. 오래된 정적 소개로 최신 프로필을 덮어쓰지 마세요.
 - 이름·과정·자기소개·연구 주제·사진·공개 이메일을 확인합니다. 기존 ID는 유지합니다.
 - 교수님 → 박사 → 석사 → 학부연구생 순서이며, 그룹 내 새 인원은 맨 아래입니다.
   졸업생·과거 구성원은 사진 공간 없는 간결한 목록으로 보존합니다.
@@ -68,7 +68,7 @@ Firebase의 같은 기사 저장본이 우선할 수 있으므로 공개 검색�
 
 ## 갤러리 추가 / Gallery — 현재 보류
 
-사진을 받은 뒤 관리자 화면에서 추가하는 현재 방식을 유지합니다. 저장소에
+사진 확보 전 보류합니다. 온라인 편집 종료 후의 사진 등록은 공개 갤러리 데이터를 백업·이관한 뒤 저장소 방식으로 구현해야 합니다. 저장소에
 `Gallery.json`을 새로 만들어도 현재 화면과 자동 연결되지 않습니다.
 Firebase 각 사진 레코드는 제목(title), 날짜(date), 설명(caption), 이미지(image),
 수정 버전(revision) 등을 사용하며 앨범 단위 저장은 `admin/gallery-store.js`가 담당합니다.
@@ -87,8 +87,7 @@ python -m http.server 8000
 ```
 
 브라우저에서 `http://localhost:8000`을 열고 `?lang=ko`와 `?lang=en`을 확인합니다.
-로컬 화면도 실제 Firebase를 읽을 수 있습니다. 확인 중 관리자 저장을 누르면 실제 데이터가
-바뀔 수 있으므로, 테스트 추가는 기존 모의 백엔드 테스트를 사용하세요.
+로컬 화면도 실제 Firebase 공개 자료를 읽을 수 있습니다. 실제 데이터에 테스트 게시물을 만들지 마세요. 온라인 관리자 관련 소스 설명은 과거 구조 참고용입니다.
 
 브라우저 자동 점검은 Node.js·Playwright·Chrome이 필요하며 설치 환경에 맞게
 `NODE_PATH`, `TEST_BROWSER_PATH`를 지정합니다. 없는 도구를 있는 것처럼 보고하지 마세요.
@@ -96,9 +95,9 @@ python -m http.server 8000
 | 변경 | 기존 점검 명령 |
 |---|---|
 | 논문 | `node scripts/test-search.cjs`, `node scripts/test-publication-imports.cjs` |
-| 멤버 | `node scripts/test-site-languages.cjs`, `node scripts/test-member-management.cjs` |
+| 멤버 | `node scripts/test-site-languages.cjs` |
 | 뉴스 | `node scripts/test-news-content.cjs` |
-| 갤러리 | `node scripts/test-member-management.cjs` |
+| 갤러리 검색 | `node scripts/test-unified-search.cjs` |
 | 통합검색 | `node scripts/test-unified-search.cjs` |
 | 소개·공통 디자인 | `node scripts/test-openlab.cjs` |
 

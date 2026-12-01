@@ -39,6 +39,16 @@ const root=path.resolve(__dirname,'..');
    assert.equal(await page.locator('.research-area-card').count(),3);
    assert.equal(await page.locator('#openlab-material').count(),0);
   }
+  for(const file of ['index.html','research.html','members.html','publications.html','news.html','gallery.html','search.html','site-search.html']){
+   await page.goto('http://localhost:8137/'+file);
+   await page.locator('.language-switch').waitFor();
+   assert.equal(await page.locator('.manage-link,a[href="admin/"]').count(),0);
+   assert.equal(await page.locator('header .brand-logo').count(),file==='index.html'?1:0);
+   assert.equal(await page.locator('#header-search').count(),1);
+  }
+  await page.goto('http://localhost:8137/admin/index.html');
+  assert.equal(await page.locator('script,input,button').count(),0);
+  assert((await page.locator('main').innerText()).includes('종료'));
   await page.setViewportSize({width:1440,height:1000});
   async function papers(){
    await page.goto('http://localhost:8137/publications.html?lang=en');

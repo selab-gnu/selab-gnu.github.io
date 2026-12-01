@@ -1,6 +1,9 @@
 /* Optional spacing pass. Remove this stylesheet to restore the prior layout. */
 .site{margin-top:8px;padding-top:14px}
 header{padding-bottom:8px}
+/* Interior pages retain language controls, without reserving a logo-sized header. */
+body:not(.page-home) header{display:flex;justify-content:flex-end;min-height:0;padding:0 0 4px;gap:0}
+body:not(.page-home) header .language-switch{margin:0;align-self:auto}
 .site-masthead{padding:6px 0;margin-bottom:12px;gap:12px}
 main>h1{margin-bottom:10px;padding-bottom:8px}
 .research-page-intro,.collection-intro,.search-intro{margin-bottom:8px}

@@ -1,7 +1,7 @@
 # SEA Lab 연구실 홈페이지 / Laboratory website
 
 공개 홈페이지: https://selab-gnu.github.io/
-관리자 로그인: https://selab-gnu.github.io/admin/
+콘텐츠 관리: 아래 저장소 안내를 따릅니다. 기존 `/admin/` 주소는 안내 화면입니다.
 
 ## 처음 인수인계받았다면 / Start here
 
@@ -9,9 +9,9 @@
 2. [콘텐츠 파일 목록](data/README.md): 한글·영문 파일명과 실제 편집 위치
 3. [AI 작업 기준](AGENTS.md): AI가 지켜야 할 양식·정렬·검증 기준
 
-**현재는 GitHub Pages + Firebase 연동 방식입니다.** Google 로그인과 관리자 편집은
-사용 중이며, 로그인 제거 및 완전 정적 전환은 아직 실행하지 않았습니다.
-네이버 로그인은 준비 코드만 있고 활성화하지 않았습니다.
+**홈페이지 로그인과 온라인 관리자 화면은 종료했습니다.** 콘텐츠는 저장소에서 관리합니다.
+기존 자료 보존을 위해 Firebase 공개 조회는 유지합니다. 완전 정적 전환은 아직 진행하지 않았으며,
+최신 클라우드 데이터의 백업·이관이 필요합니다. 인증 관련 소스는 과거 구현 참고용이며 공개 로그인 진입점은 없습니다.
 GitHub 원본을 고쳐도 Firebase 저장본이 우선하는 화면은 즉시 바뀌지 않을 수 있습니다.
 
 ## 무엇을 어디에서 수정하나요? / Editing map
@@ -21,10 +21,10 @@ GitHub 원본을 고쳐도 Firebase 저장본이 우선하는 화면은 즉시 �
 | 논문 목록 | `data/논문_Publications.json` |
 | 논문 날짜·분야·유형 | `data/논문분류_PublicationTags.json` |
 | 멤버 정적 소개 | `data/멤버와기존페이지_Sections.json`의 Members |
-| 멤버 최신 개별 소개 | 관리자 화면 / Firebase `memberProfiles` |
+| 멤버 최신 개별 소개 | 기존 Firebase 저장본: `memberProfiles` |
 | 사진 연결·프로필 보완 | `member-updates.js`, `assets/people/` |
-| 한·영 뉴스 | `data/뉴스_News.json` 및 관리자 저장본 `newsItems` |
-| 갤러리 | 관리자 화면 / Firebase `galleryItems` — 사진 확보 전 보류 |
+| 한·영 뉴스 | `data/뉴스_News.json` 및 기존 클라우드 저장본 `newsItems` |
+| 갤러리 | 기존 Firebase 저장본: `galleryItems` — 사진 확보 전 보류 |
 | 홈 소개·원칙 | `data/홈소개_Home.html` |
 | 홈 발표자료(PDF/PPT) | `scripts/openlab_content.py`의 `home_material()` |
 | 연구실 소개·수상·진출 사례 | `data/연구실소개_OpenLab.json` |
@@ -59,7 +59,7 @@ Firestore 규칙 게시는 담당자가 진행하며 홈페이지 배포와 별�
 
 복구는 해당 변경 커밋을 revert하여 진행합니다. Git 복구는 Firebase 데이터까지 복구하지
 않으므로 DB 수정 전에는 별도 백업이 필요합니다. 홈페이지 관리자·GitHub·Firebase 권한을
-각각 확인하고, 개인 계정 비밀번호·비밀키·학생 원본 명부는 공유하거나 커밋하지 마세요.
+각각 필요한 범위를 확인하고, 개인 계정 비밀번호·비밀키·학생 원본 명부는 공유하거나 커밋하지 마세요.
 
 ## 참고 / Reference
 
