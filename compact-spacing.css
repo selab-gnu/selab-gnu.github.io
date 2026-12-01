@@ -6,7 +6,12 @@ main>h1{margin-bottom:10px;padding-bottom:8px}
 .research-page-intro,.collection-intro,.search-intro{margin-bottom:8px}
 .research-section-nav{margin:8px 0 12px;padding:8px 0;gap:6px}
 .openlab-section{margin-top:30px;margin-bottom:26px;scroll-margin-top:80px}
-#areas.openlab-section{margin-top:16px}
+#areas.openlab-section{margin-top:0}
+.page-research main>h1{margin-bottom:6px;padding-bottom:6px}
+.page-research .research-page-intro{margin-bottom:4px}
+.page-research .research-section-nav{margin:4px 0 6px;padding:5px 0;border-top:0}
+.page-research .research-section-nav a{min-height:32px;padding:4px 10px}
+.page-research #areas>h2{margin-top:8px;margin-bottom:10px}
 .openlab-section>h2{margin-bottom:14px}
 .research-area-card{padding:16px}
 .research-area-card h3{margin-top:4px;margin-bottom:8px}
