@@ -1,4 +1,3 @@
-import './scroll-header.js';
 import {loadPaperTags,paperTags,tagBadges} from './publication-tags.js';
 import './site-enhancements.js?v=20261124-latest';
 import {setupPublicationFilters} from './publication-filters.js?v=20261124-latest';
