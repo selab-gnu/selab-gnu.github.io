@@ -1,3 +1,4 @@
+// 기본 사진·확인된 연구 주제 보완입니다. 기존 프로필의 명시적 교체·삭제는 보존합니다.
 import {clean} from './content.js';
 export const uicheonTopics=['Autonomous Flight','Deep Reinforcement Learning','3D CAD Automation','System/SW Safety Analysis','Aircraft Simulation'];
 export const professorPhoto='/assets/people/seonah-lee.png';

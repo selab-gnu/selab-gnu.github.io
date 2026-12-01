@@ -10,11 +10,11 @@ const shot=async(page,name)=>{if(process.env.REFINEMENTS_SCREENSHOTS){fs.mkdirSy
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',async route=>{
   const url=new URL(route.request().url());
-  if(url.pathname==='/firebase-client.js'){await route.fulfill({contentType:'text/javascript',body:'export const contentRef={};export const getDoc=async()=>({exists:()=>false});'});return;}
+  if(decodeURIComponent(url.pathname)==='/firebase-client.js'){await route.fulfill({contentType:'text/javascript',body:'export const contentRef={};export const getDoc=async()=>({exists:()=>false});'});return;}
   if(url.hostname==='www.gstatic.com'){await route.fulfill({contentType:'text/javascript',body:'export const collection=()=>({});export const getDocs=async()=>({docs:[]});'});return;}
-  const file=path.join(root,url.pathname==='/'?'index.html':url.pathname);
+  const file=path.join(root,decodeURIComponent(url.pathname)==='/'?'index.html':decodeURIComponent(url.pathname));
   if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}
-  const type=url.pathname.endsWith('.png')?'image/png':url.pathname.endsWith('.js')?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.json')?'application/json':'text/html; charset=utf-8';
+  const type=decodeURIComponent(url.pathname).endsWith('.png')?'image/png':decodeURIComponent(url.pathname).endsWith('.js')?'text/javascript':decodeURIComponent(url.pathname).endsWith('.css')?'text/css':decodeURIComponent(url.pathname).endsWith('.json')?'application/json':'text/html; charset=utf-8';
   await route.fulfill({contentType:type,body:fs.readFileSync(file)});
  });
  await page.goto('http://localhost:8137/publications.html');await page.waitForSelector('#filter-author option:nth-child(2)',{state:'attached'});

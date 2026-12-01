@@ -1,3 +1,4 @@
+// 논문 날짜·분야 원본: data/논문분류_PublicationTags.json. 인용문 html을 목록과 일치시킵니다.
 import {clean} from './content.js';
 import {getLanguage,t,languageURL} from './i18n.js';
 
@@ -9,7 +10,7 @@ export function normalizeTags(tags){return Object.keys(researchAreas).filter(tag
 export function loadPaperTags(){
   return loading??=(async()=>{
     try{
-      const response=await fetch(new URL('./data/publication-tags.json',import.meta.url));
+      const response=await fetch(new URL('./data/논문분류_PublicationTags.json',import.meta.url));
       if(!response.ok)throw Error('Tags unavailable');
       const data=await response.json();
       defaults=new Map(data.entries.filter(entry=>typeof entry.html==='string').map(entry=>[key(entry.html),normalizeTags(entry.tags)]));

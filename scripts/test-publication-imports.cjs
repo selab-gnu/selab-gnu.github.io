@@ -3,8 +3,8 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 (async()=>{
- const groups=JSON.parse(fs.readFileSync(path.join(root,'data/publications.json'),'utf8'));
- const manifest=JSON.parse(fs.readFileSync(path.join(root,'data/publication-imports.json'),'utf8'));
+ const groups=JSON.parse(fs.readFileSync(path.join(root,'data/논문_Publications.json'),'utf8'));
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'data/논문추가이력_PublicationImports.json'),'utf8'));
  const entries=manifest.batches.flatMap(batch=>batch.entries),importedHTML=new Set(entries.map(entry=>entry.html));
  const old=groups.map(({publicationImports,...group})=>({...group,items:group.items.filter(html=>!importedHTML.has(html))}));
  assert.equal(entries.length,29);assert.equal(groups.reduce((n,g)=>n+g.items.length,0),139);
@@ -16,13 +16,13 @@ const root=path.resolve(__dirname,'..');
   await page.addInitScript(groups=>{localStorage.setItem('sea-lab-language','ko');window.importFixture={version:1,home:'<p>Cloud homepage</p>',members:'<p>Cloud members</p>',groups,revision:200};},old);
   await page.route('**/*',async route=>{
    const url=new URL(route.request().url());let body;
-   if(url.pathname==='/firebase-client.js')body=`export const contentRef={};export const getDoc=async()=>({exists:()=>true,data:()=>window.importFixture});`;
+   if(decodeURIComponent(url.pathname)==='/firebase-client.js')body=`export const contentRef={};export const getDoc=async()=>({exists:()=>true,data:()=>window.importFixture});`;
    else{
-    const file=path.join(root,url.pathname==='/'?'index.html':url.pathname);
+    const file=path.join(root,decodeURIComponent(url.pathname)==='/'?'index.html':decodeURIComponent(url.pathname));
     if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}
     body=fs.readFileSync(file);
    }
-   await route.fulfill({body,contentType:url.pathname.endsWith('.png')?'image/png':url.pathname.endsWith('.js')?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.json')?'application/json':'text/html; charset=utf-8'});
+   await route.fulfill({body,contentType:decodeURIComponent(url.pathname).endsWith('.png')?'image/png':decodeURIComponent(url.pathname).endsWith('.js')?'text/javascript':decodeURIComponent(url.pathname).endsWith('.css')?'text/css':decodeURIComponent(url.pathname).endsWith('.json')?'application/json':'text/html; charset=utf-8'});
   });
   await page.goto('http://localhost:8129/publications.html');
   await page.waitForFunction(()=>document.querySelectorAll('.publications .paper-tags').length===139);

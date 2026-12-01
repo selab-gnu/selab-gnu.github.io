@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
-const data=JSON.parse(fs.readFileSync(path.join(root,'data/openlab.json'),'utf8'));
+const data=JSON.parse(fs.readFileSync(path.join(root,'data/연구실소개_OpenLab.json'),'utf8'));
 const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.html':'text/html; charset=utf-8'};
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.TEST_BROWSER_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
@@ -11,9 +11,9 @@ const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json'
  const screenshot=async name=>{if(!process.env.OPENLAB_SCREENSHOTS)return;fs.mkdirSync(process.env.OPENLAB_SCREENSHOTS,{recursive:true});if(name==='home')await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(process.env.OPENLAB_SCREENSHOTS,name+'.png'),fullPage:name==='home'});};
  await page.route('**/*',async route=>{
   const url=new URL(route.request().url());
-  if(url.pathname==='/firebase-client.js'){await route.fulfill({contentType:'text/javascript',body:'export const contentRef={};export const getDoc=async()=>({exists:()=>false});'});return;}
+  if(decodeURIComponent(url.pathname)==='/firebase-client.js'){await route.fulfill({contentType:'text/javascript',body:'export const contentRef={};export const getDoc=async()=>({exists:()=>false});'});return;}
   if(url.hostname==='www.gstatic.com'){await route.fulfill({contentType:'text/javascript',body:'export const collection=()=>({});export const getDocs=async()=>({docs:[]});'});return;}
-  const file=path.join(root,url.pathname==='/'?'index.html':url.pathname);if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}
+  const file=path.join(root,decodeURIComponent(url.pathname)==='/'?'index.html':decodeURIComponent(url.pathname));if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}
   await route.fulfill({contentType:mime[path.extname(file)]||'application/octet-stream',body:fs.readFileSync(file)});
  });
  await page.goto('http://localhost:8137/index.html');await page.locator('.language-switch').waitFor();assert.equal(await page.locator('#professor-introduction').count(),0);

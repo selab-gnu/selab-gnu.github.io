@@ -1,3 +1,4 @@
+// 뉴스는 저장소와 Firebase를 병합합니다. 같은 기사는 관리자 저장본이 우선합니다.
 import {mergeNews} from './news-data.js';
 import {readEntries} from './collections.js';
 import {getLanguage,t} from './i18n.js';
@@ -19,7 +20,7 @@ async function load(){
  const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),6000);});
  await Promise.allSettled([
   Promise.race([readEntries(kind),timeout]).then(entries=>{saved=entries;render();}).catch(()=>{failed=true;render();}).finally(()=>clearTimeout(timer)),
-  kind==='news'?fetch('./data/news-curated.json?v=20261117-news33',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{curated=data.entries;render();}).catch(()=>{}):Promise.resolve()
+  kind==='news'?fetch('./data/뉴스_News.json?v=20261117-news33',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{curated=data.entries;render();}).catch(()=>{}):Promise.resolve()
  ]);
 }
 function render(){

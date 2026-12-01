@@ -1,3 +1,4 @@
+// 과거 클라우드 누락분 보충용입니다. 일반 논문 원본은 data/논문_Publications.json입니다.
 import {loadPaperTags,sortPublicationGroups} from './publication-tags.js';
 const categoryNames=['International Journals','International Conference','Domestic Journals','Domestic Conferences'];
 let loading;
@@ -9,7 +10,7 @@ export function loadPublicationImports(){
   return loading??=(async()=>{
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
     try{
-      const [response]=await Promise.all([fetch(new URL('./data/publication-imports.json',import.meta.url),{signal:controller.signal}),loadPaperTags()]);
+      const [response]=await Promise.all([fetch(new URL('./data/논문추가이력_PublicationImports.json',import.meta.url),{signal:controller.signal}),loadPaperTags()]);
       if(!response.ok)throw Error('논문 추가 목록을 불러오지 못했습니다. 다시 시도해주세요.');
       const data=await response.json();
       if(data.version!==1||!Array.isArray(data.batches)||!data.batches.every(batch=>

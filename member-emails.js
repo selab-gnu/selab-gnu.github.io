@@ -20,7 +20,7 @@ export function addMissingEmail(html,email){
 export function loadMemberEmails(){
   return loading??=(async()=>{
     try{
-      const response=await fetch(new URL('./data/member-emails.json',import.meta.url));
+      const response=await fetch(new URL('./data/멤버이메일_MemberEmails.json',import.meta.url));
       if(!response.ok)throw Error('Member email defaults unavailable');
       const data=await response.json();
       return data.version===1&&Array.isArray(data.entries)?data.entries.filter(entry=>Array.isArray(entry.names)&&entry.names.every(name=>typeof name==='string')&&typeof entry.email==='string'&&/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(entry.email)):[];

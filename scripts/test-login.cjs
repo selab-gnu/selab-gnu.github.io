@@ -7,8 +7,8 @@ const root=path.resolve(__dirname,'..');
   const page=await browser.newPage();const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.route('**/*',async route=>{
    const url=new URL(route.request().url());
-   if(url.pathname==='/login-test'){await route.fulfill({contentType:'text/html',body:'<!doctype html><button id="login">구글 계정으로 로그인</button><button id="login-redirect">현재 창에서 로그인</button><p id="auth-status"></p>'});return;}
-   const file=path.join(root,url.pathname);if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}
+   if(decodeURIComponent(url.pathname)==='/login-test'){await route.fulfill({contentType:'text/html',body:'<!doctype html><button id="login">구글 계정으로 로그인</button><button id="login-redirect">현재 창에서 로그인</button><p id="auth-status"></p>'});return;}
+   const file=path.join(root,decodeURIComponent(url.pathname));if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}
    await route.fulfill({contentType:'text/javascript',body:fs.readFileSync(file,'utf8')});
   });
   await page.goto('http://localhost:8129/login-test');

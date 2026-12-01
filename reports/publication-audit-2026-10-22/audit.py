@@ -56,7 +56,7 @@ def load():
   if n.tag=='ul':
    for item in [c for c in n.children if isinstance(c,Node)and c.tag=='li']:legacy.append(extract(item,category,len(legacy)+1,'legacy'))
  local=[]
- for g in json.loads((BASE.parents[1]/'data/publications.json').read_text(encoding='utf-8')):
+ for g in json.loads((BASE.parents[1]/'data/논문_Publications.json').read_text(encoding='utf-8')):
   for item in g['items']:local.append(extract(item,g['category'],len(local)+1,'local'))
  deployed=[];page=Parser((BASE/'deployed.html').read_text(encoding='utf-8')).root
  for section in page.all('section','publication-group'):

@@ -2,8 +2,8 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
-const groups=JSON.parse(fs.readFileSync(path.join(root,'data/publications.json'),'utf8'));
-const legacy=JSON.parse(fs.readFileSync(path.join(root,'data/sections.json'),'utf8')).find(s=>s.section==='Members').html;
+const groups=JSON.parse(fs.readFileSync(path.join(root,'data/논문_Publications.json'),'utf8'));
+const legacy=JSON.parse(fs.readFileSync(path.join(root,'data/멤버와기존페이지_Sections.json'),'utf8')).find(s=>s.section==='Members').html;
 const removed='a893f9cf-5023-4546-90b4-47822e884917';
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.TEST_BROWSER_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
@@ -11,10 +11,10 @@ const removed='a893f9cf-5023-4546-90b4-47822e884917';
  const page=await browser.newPage({viewport:{width:1440,height:1100}}),errors=[];page.on('pageerror',error=>errors.push(error.message));if(process.env.DEBUG_LOCALES)page.on('console',message=>console.log('BROWSER',message.type(),message.text()));
  await page.addInitScript(({groups,legacy,removed})=>{localStorage.setItem('sea-lab-language','ko');window.localeFixture={groups,legacy,removed,records:null,deletes:[]};},{groups,legacy,removed});
  await page.route('**/*',async route=>{const url=new URL(route.request().url());let body;
- if(url.pathname==='/firebase-client.js')body=`export const contentRef={firestore:{}};export const getDoc=async()=>({exists:()=>true,data:()=>({version:1,home:'<p>This homepage is under the construction.</p>',members:window.localeFixture.legacy,groups:window.localeFixture.groups,memberDirectoryVersion:1,revision:1})});export const serverTimestamp=()=>0;export const runTransaction=async(db,fn)=>{const deletes=[];await fn({get:async ref=>{const id=ref.path.split('/').pop();const record=window.localeFixture.records.find(r=>r.id===id);return {id,exists:()=>!!record,data:()=>record};},delete:ref=>deletes.push(ref.path.split('/').pop())});window.localeFixture.records=window.localeFixture.records.filter(r=>!deletes.includes(r.id));window.localeFixture.deletes.push(...deletes);};`;
+ if(decodeURIComponent(url.pathname)==='/firebase-client.js')body=`export const contentRef={firestore:{}};export const getDoc=async()=>({exists:()=>true,data:()=>({version:1,home:'<p>This homepage is under the construction.</p>',members:window.localeFixture.legacy,groups:window.localeFixture.groups,memberDirectoryVersion:1,revision:1})});export const serverTimestamp=()=>0;export const runTransaction=async(db,fn)=>{const deletes=[];await fn({get:async ref=>{const id=ref.path.split('/').pop();const record=window.localeFixture.records.find(r=>r.id===id);return {id,exists:()=>!!record,data:()=>record};},delete:ref=>deletes.push(ref.path.split('/').pop())});window.localeFixture.records=window.localeFixture.records.filter(r=>!deletes.includes(r.id));window.localeFixture.deletes.push(...deletes);};`;
  else if(url.hostname==='www.gstatic.com')body=`export const doc=(db,...parts)=>({path:parts.join('/')});export const collection=doc;export const getDocs=async ref=>{if(!window.localeFixture.records){const {splitLegacyMembers}=await import(new URL('/member-profiles.js',location.origin).href);window.localeFixture.records=splitLegacyMembers(window.localeFixture.legacy).map(r=>({...r,revision:1}));window.localeFixture.records.push({id:window.localeFixture.removed,name:'Yeonu Lee',group:'current',html:'<strong>Yeonu Lee</strong><p>MS Student</p>',bio:'',order:100,revision:1});}return {docs:ref.path==='memberProfiles'?window.localeFixture.records.map(r=>({id:r.id,data:()=>r})):[]};};`;
- else{const file=path.join(root,url.pathname);if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}body=fs.readFileSync(file);}
- await route.fulfill({contentType:({'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'})[path.extname(url.pathname)]||'application/octet-stream',body});
+ else{const file=path.join(root,decodeURIComponent(url.pathname));if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}body=fs.readFileSync(file);}
+ await route.fulfill({contentType:({'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg'})[path.extname(decodeURIComponent(url.pathname))]||'application/octet-stream',body});
  });
  const screenshot=async name=>{if(!process.env.LANGUAGE_SCREENSHOTS)return;fs.mkdirSync(process.env.LANGUAGE_SCREENSHOTS,{recursive:true});await page.screenshot({path:path.join(process.env.LANGUAGE_SCREENSHOTS,name+'.png'),fullPage:name.startsWith('members')});};
  for(const file of ['index.html','research.html','members.html','news.html','gallery.html']){

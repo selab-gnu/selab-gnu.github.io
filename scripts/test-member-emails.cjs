@@ -3,8 +3,8 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
 (async()=>{
- const supplements=JSON.parse(fs.readFileSync(path.join(root,'data/member-emails.json'),'utf8')).entries;
- const groups=JSON.parse(fs.readFileSync(path.join(root,'data/publications.json'),'utf8'));
+ const supplements=JSON.parse(fs.readFileSync(path.join(root,'data/멤버이메일_MemberEmails.json'),'utf8')).entries;
+ const groups=JSON.parse(fs.readFileSync(path.join(root,'data/논문_Publications.json'),'utf8'));
  const records=supplements.map((entry,index)=>({id:entry.memberId,name:entry.names[0],group:'current',order:index,revision:1,bio:'Keep biography',html:'<strong>'+entry.names[0]+'</strong><p>Email: </p><img src="https://example.org/portrait.jpg" alt="Portrait">'}));
  records.push({id:'existing',name:'Existing Contact',group:'current',order:30,revision:1,bio:'',html:'<strong>Existing Contact</strong><p>Email: <a href="mailto:existing@example.org">existing@example.org</a></p>'});
  records.push({id:'unmatched',name:'Unmatched Member',group:'current',order:31,revision:1,bio:'',html:'<strong>Unmatched Member</strong><p>Email:</p>'});
@@ -14,12 +14,12 @@ const root=path.resolve(__dirname,'..');
   await page.addInitScript(({records,groups})=>window.emailFixture={records,groups},{records,groups});
   await page.route('**/*',async route=>{
    const url=new URL(route.request().url());let body;
-   if(url.pathname==='/firebase-client.js')body=`export const contentRef={firestore:{}};export const getDoc=async()=>({exists:()=>true,data:()=>({version:1,home:'',members:'',groups:window.emailFixture.groups,revision:2,memberDirectoryVersion:1})});export const runTransaction=async()=>{};export const serverTimestamp=()=>0;`;
-   else if(url.pathname.endsWith('firebase-firestore.js'))body=`export const doc=(db,...parts)=>({firestore:db,path:parts.join('/')});export const collection=doc;export const getDocs=async()=>({docs:window.emailFixture.records.map(record=>({id:record.id,data:()=>record}))});`;
+   if(decodeURIComponent(url.pathname)==='/firebase-client.js')body=`export const contentRef={firestore:{}};export const getDoc=async()=>({exists:()=>true,data:()=>({version:1,home:'',members:'',groups:window.emailFixture.groups,revision:2,memberDirectoryVersion:1})});export const runTransaction=async()=>{};export const serverTimestamp=()=>0;`;
+   else if(decodeURIComponent(url.pathname).endsWith('firebase-firestore.js'))body=`export const doc=(db,...parts)=>({firestore:db,path:parts.join('/')});export const collection=doc;export const getDocs=async()=>({docs:window.emailFixture.records.map(record=>({id:record.id,data:()=>record}))});`;
    else{
-    const file=path.join(root,url.pathname);if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}body=fs.readFileSync(file);
+    const file=path.join(root,decodeURIComponent(url.pathname));if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}body=fs.readFileSync(file);
    }
-   await route.fulfill({body,contentType:url.pathname.endsWith('.png')?'image/png':url.pathname.endsWith('.js')?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.json')?'application/json':'text/html; charset=utf-8'});
+   await route.fulfill({body,contentType:decodeURIComponent(url.pathname).endsWith('.png')?'image/png':decodeURIComponent(url.pathname).endsWith('.js')?'text/javascript':decodeURIComponent(url.pathname).endsWith('.css')?'text/css':decodeURIComponent(url.pathname).endsWith('.json')?'application/json':'text/html; charset=utf-8'});
   });
   await page.goto('http://localhost:8129/members.html');
   await page.waitForFunction(()=>document.querySelectorAll('.member-profile').length===8);

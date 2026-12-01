@@ -5,8 +5,23 @@ from publication_metadata import date_index,sort_groups
 from openlab_content import research_page,home_highlights
 from email_privacy import protect_public_emails
 root=Path(__file__).resolve().parents[1]
-groups=sort_groups(json.loads((root/'data/publications.json').read_text(encoding='utf-8')),date_index(root))
-openlab=json.loads((root/'data/openlab.json').read_text(encoding='utf-8'))
+
+# 편집은 한글·영문 원본에서만 합니다. 구 이름은 캐시된 화면을 위한 자동 생성 사본입니다.
+# Edit bilingual sources only; English aliases keep cached clients working.
+content_aliases={
+ '홈소개_Home.html':'home.html',
+ '논문_Publications.json':'publications.json',
+ '논문분류_PublicationTags.json':'publication-tags.json',
+ '논문추가이력_PublicationImports.json':'publication-imports.json',
+ '멤버와기존페이지_Sections.json':'sections.json',
+ '멤버이메일_MemberEmails.json':'member-emails.json',
+ '뉴스_News.json':'news-curated.json',
+ '연구실소개_OpenLab.json':'openlab.json',
+}
+for source,alias in content_aliases.items():
+ (root/'data'/alias).write_bytes((root/'data'/source).read_bytes())
+groups=sort_groups(json.loads((root/'data/논문_Publications.json').read_text(encoding='utf-8')),date_index(root))
+openlab=json.loads((root/'data/연구실소개_OpenLab.json').read_text(encoding='utf-8'))
 old='http://selab.gnu.ac.kr/index.php'
 def page(title,body,section=None):
  section=section or title
@@ -16,7 +31,7 @@ def page(title,body,section=None):
 <body id="top" class="page-{'research' if section=='Research & Lab' else section.lower()}"><a class="skip" href="#main">Skip to content</a><div class="site"><header><a class="brand" href="index.html"><span class="brand-identity"><img class="brand-logo" src="assets/branding/sea-lab-full.png" width="1947" height="808" alt="SEA LAB — Software Evolution and Architecture Lab"><span class="brand-university">GYEONGSANG NATIONAL UNIVERSITY</span></span></a><a class="manage-link" href="admin/">로그인 ↗</a></header><div class="site-masthead"><nav aria-label="Main navigation">{nav}</nav><form action="site-search.html" role="search"><label class="sr" for="header-search">Search the site</label><input id="header-search" name="q" type="search" placeholder="통합검색"><button>Search</button></form></div><div class="layout"><main id="main"><h1>{title}</h1>{body}<p id="language-note" class="language-note" data-i18n="languageNote">Paper titles, citations and member-written biographies are shown in their original language.</p><div class="breadcrumb">You are here: <a href="index.html">Home</a>{' / '+title if title!='Home' else ''}</div></main></div><footer><span class="footer-identity"><img src="assets/branding/sea-lab-wordmark.png" width="1149" height="360" alt="SEA LAB" loading="lazy"><span>© Software Evolution and Architecture Lab</span></span><a href="#top">Back to Top ↑</a></footer></div><script type="module" src="site.js?v=20261201-searchbar"></script><script type="module" src="public-content.js?v=20261124-latest"></script></body></html>'''
  markup=markup.replace('>Gallery</a>',' translate="no" class="notranslate">Gallery</a>').replace('<h1>Gallery</h1>','<h1 translate="no" class="notranslate">Gallery</h1>').replace(' / Gallery</div>',' / <span translate="no" class="notranslate">Gallery</span></div>')
  return protect_public_emails(markup)
-home_content=(root/'data/home.html').read_text(encoding='utf-8')
+home_content=(root/'data/홈소개_Home.html').read_text(encoding='utf-8')
 first,separator,rest=home_content.partition('</div>')
 home='<div id="cloud-home"><div class="home-brand-banner">'+first+separator+'</div>'+home_highlights(openlab)+rest+'</div>'
 (root/'index.html').write_text(page('Home',home),encoding='utf-8')
@@ -30,7 +45,7 @@ body+='<details class="publication-about"><summary><span data-lang="en">About th
 (root/'publications.html').write_text(page('Publications',body),encoding='utf-8')
 print('Built Home and Publications:',sum(len(g['items']) for g in groups),'entries')
 
-sections=json.loads((root/'data/sections.json').read_text(encoding='utf-8'))
+sections=json.loads((root/'data/멤버와기존페이지_Sections.json').read_text(encoding='utf-8'))
 for item in sections:
  if item['section'] in ['Courses','Tools']:continue
  content=item['html'].replace('\r\n','\n')

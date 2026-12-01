@@ -21,7 +21,7 @@ def citation_key(source):
 
 
 def date_index(root):
-    source = json.loads((Path(root) / 'data/publication-tags.json').read_text(encoding='utf-8'))
+    source = json.loads((Path(root) / 'data/논문분류_PublicationTags.json').read_text(encoding='utf-8'))
     return {citation_key(entry['html']): entry['date'] for entry in source['entries'] if entry.get('date')}
 
 

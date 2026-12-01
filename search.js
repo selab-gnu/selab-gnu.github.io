@@ -88,7 +88,7 @@ await loadPaperTags();
 
 let repositoryLoaded=false;
 try {
-  const response=await fetch('data/publications.json');
+  const response=await fetch('data/논문_Publications.json');
   if(!response.ok)throw Error('Publications unavailable');
   papers=publicationEntries(await response.json());repositoryLoaded=true;
 }catch{}

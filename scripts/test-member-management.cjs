@@ -27,8 +27,8 @@ const client=`export const app={},db={};export const contentRef={firestore:db,pa
  try {
   const page=await browser.newPage({viewport:{width:1440,height:1100}});
   const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('dialog',dialog=>dialog.accept().catch(()=>{}));
-  const groups=JSON.parse(fs.readFileSync(path.join(root,'data/publications.json'),'utf8'));
-  const sections=JSON.parse(fs.readFileSync(path.join(root,'data/sections.json'),'utf8'));
+  const groups=JSON.parse(fs.readFileSync(path.join(root,'data/논문_Publications.json'),'utf8'));
+  const sections=JSON.parse(fs.readFileSync(path.join(root,'data/멤버와기존페이지_Sections.json'),'utf8'));
   const legacy=sections.find(s=>s.path==='members.html').html;
   await page.addInitScript(({groups,legacy})=>{
    if(window!==window.top)return;
@@ -39,20 +39,20 @@ const client=`export const app={},db={};export const contentRef={firestore:db,pa
   },{groups,legacy});
   await page.route('**/*',async route=>{
    const url=new URL(route.request().url());let source;
-   if(url.pathname.endsWith('firebase-auth.js'))source=authSDK;
-   else if(url.pathname.endsWith('firebase-firestore.js')||url.pathname==='/mock-firestore.js')source=firestore;
-   else if(url.pathname==='/firebase-client.js')source=client;
+   if(decodeURIComponent(url.pathname).endsWith('firebase-auth.js'))source=authSDK;
+   else if(decodeURIComponent(url.pathname).endsWith('firebase-firestore.js')||decodeURIComponent(url.pathname)==='/mock-firestore.js')source=firestore;
+   else if(decodeURIComponent(url.pathname)==='/firebase-client.js')source=client;
    else {
-    const file=path.join(root,url.pathname==='/'?'index.html':url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname);
+    const file=path.join(root,decodeURIComponent(url.pathname)==='/'?'index.html':decodeURIComponent(url.pathname).endsWith('/')?decodeURIComponent(url.pathname)+'index.html':decodeURIComponent(url.pathname));
     if(!fs.existsSync(file)){await route.fulfill({status:404,body:''});return;}
     source=fs.readFileSync(file);
    }
-   const contentType=url.pathname.endsWith('.png')?'image/png':url.pathname.endsWith('.js')?'text/javascript':url.pathname.endsWith('.css')?'text/css':url.pathname.endsWith('.json')?'application/json':'text/html; charset=utf-8';
+   const contentType=decodeURIComponent(url.pathname).endsWith('.png')?'image/png':decodeURIComponent(url.pathname).endsWith('.js')?'text/javascript':decodeURIComponent(url.pathname).endsWith('.css')?'text/css':decodeURIComponent(url.pathname).endsWith('.json')?'application/json':'text/html; charset=utf-8';
    await route.fulfill({contentType,headers:{'Access-Control-Allow-Origin':'*'},body:source});
   });
   async function submitMember(name,expectedPhoto=false){
     await page.locator('#member-form button[type="submit"]').click();
-    await page.waitForURL(url=>url.pathname==='/members.html'&&url.searchParams.has('added'));
+    await page.waitForURL(url=>decodeURIComponent(url.pathname)==='/members.html'&&url.searchParams.has('added'));
     await page.locator('.member-registration-status').waitFor();
     assert((await page.locator('.member-registration-status').textContent()).includes(name));
     const target=new URL(page.url()).searchParams.get('added');
@@ -75,7 +75,7 @@ const client=`export const app={},db={};export const contentRef={firestore:db,pa
   await page.waitForFunction(()=>!document.querySelector('#app').hidden);
   if(process.env.TEST_TAGS_EDITOR_SCREENSHOT)await page.screenshot({path:process.env.TEST_TAGS_EDITOR_SCREENSHOT,fullPage:true});
   // A real pre-import cloud document is merged in the editor but not written without Publish.
-  const batch=JSON.parse(fs.readFileSync(path.join(root,'data/publication-imports.json'),'utf8'));
+  const batch=JSON.parse(fs.readFileSync(path.join(root,'data/논문추가이력_PublicationImports.json'),'utf8'));
   const importedHTML=new Set(batch.batches.flatMap(b=>b.entries.map(entry=>entry.html)));
   const oldCloudGroups=groups.map(({publicationImports,...group})=>({...group,items:group.items.filter(html=>!importedHTML.has(html))}));
   await page.evaluate(old=>window.fixture.docs['siteContent/main'].groups=old,oldCloudGroups);
