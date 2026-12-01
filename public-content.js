@@ -1,3 +1,9 @@
+/**
+ * 정적 화면에 Firebase 최신 공개 콘텐츠를 반영하는 진입점입니다.
+ * GitHub에서 수정한 내용이 안 보이면 먼저 이 파일의 클라우드 덮어쓰기 여부를 확인하세요.
+ * 홈/논문: contentRef 문서, 개별 멤버: memberProfiles. 읽기 자체는 DB에 저장하지 않습니다.
+ * 완전 정적 전환을 하려면 최신 데이터 백업/이관이 먼저이며, 여기만 지우면 누락될 수 있습니다.
+ */
 import { renderProfiles } from './member-profiles.js';
 import { clean, validContent } from './content.js';
 import {getLanguage,t} from './i18n.js';

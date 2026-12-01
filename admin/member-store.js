@@ -1,3 +1,10 @@
+/**
+ * 개별 멤버 Firebase 저장 / Member persistence
+ * 문서 위치: memberProfiles/{기존 id}. 프로필 수정 시 ID를 새로 만들지 않습니다.
+ * 여기의 revision 검사는 다른 담당자의 수정을 덮어쓰지 않도록 하는 장치입니다.
+ * 공개 이메일/자기소개와 로그인 권한(editorRoles)은 별개이며 함께 변경하지 않습니다.
+ * 공개 읽기(readProfiles)와 관리자 쓰기를 구분하고, 테스트 데이터는 실DB에 저장하지 마세요.
+ */
 import { contentRef, getDoc, runTransaction, serverTimestamp } from '../firebase-client.js';
 import { doc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import {loadMemberEmails,supplementMemberEmails} from '../member-emails.js';

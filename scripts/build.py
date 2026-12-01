@@ -1,3 +1,7 @@
+# 홈페이지 생성 진입점 / Build entry point
+# 1) data/의 한글·영문 원본 수정 → 2) python scripts/build.py → 3) 생성 HTML 포함 커밋.
+# page(): 공통 헤더/메뉴/검색/푸터. 아래 각 섹션: 홈, 연구실소개, 논문, 검색, 뉴스, 갤러리.
+# JSON 필드 안내: data/README.md. Firebase 저장본은 이 빌드로 갱신되지 않습니다.
 """Build static pages using Python 3 standard library: python scripts/build.py."""
 from pathlib import Path
 import json,re
@@ -31,6 +35,7 @@ def page(title,body,section=None):
 <body id="top" class="page-{'research' if section=='Research & Lab' else section.lower()}"><a class="skip" href="#main">Skip to content</a><div class="site"><header><a class="brand" href="index.html"><span class="brand-identity"><img class="brand-logo" src="assets/branding/sea-lab-full.png" width="1947" height="808" alt="SEA LAB — Software Evolution and Architecture Lab"><span class="brand-university">GYEONGSANG NATIONAL UNIVERSITY</span></span></a><a class="manage-link" href="admin/">로그인 ↗</a></header><div class="site-masthead"><nav aria-label="Main navigation">{nav}</nav><form action="site-search.html" role="search"><label class="sr" for="header-search">Search the site</label><input id="header-search" name="q" type="search" placeholder="통합검색"><button>Search</button></form></div><div class="layout"><main id="main"><h1>{title}</h1>{body}<p id="language-note" class="language-note" data-i18n="languageNote">Paper titles, citations and member-written biographies are shown in their original language.</p><div class="breadcrumb">You are here: <a href="index.html">Home</a>{' / '+title if title!='Home' else ''}</div></main></div><footer><span class="footer-identity"><img src="assets/branding/sea-lab-wordmark.png" width="1149" height="360" alt="SEA LAB" loading="lazy"><span>© Software Evolution and Architecture Lab</span></span><a href="#top">Back to Top ↑</a></footer></div><script type="module" src="site.js?v=20261201-searchbar"></script><script type="module" src="public-content.js?v=20261124-latest"></script></body></html>'''
  markup=markup.replace('>Gallery</a>',' translate="no" class="notranslate">Gallery</a>').replace('<h1>Gallery</h1>','<h1 translate="no" class="notranslate">Gallery</h1>').replace(' / Gallery</div>',' / <span translate="no" class="notranslate">Gallery</span></div>')
  return protect_public_emails(markup)
+# 홈 본문은 HTML 원본, 연구 분야 요약은 OpenLab JSON에서 가져옵니다.
 home_content=(root/'data/홈소개_Home.html').read_text(encoding='utf-8')
 first,separator,rest=home_content.partition('</div>')
 home='<div id="cloud-home"><div class="home-brand-banner">'+first+separator+'</div>'+home_highlights(openlab)+rest+'</div>'
@@ -38,6 +43,7 @@ home='<div id="cloud-home"><div class="home-brand-banner">'+first+separator+'</d
 (root/'research.html').write_text(page('Research & Lab',research_page(openlab)),encoding='utf-8')
 intro='<p data-i18n="publicationIntro">Publications by SEA Lab members and Professor Seonah Lee, including earlier work.</p><p><a href="https://saleese.github.io/publications/" data-i18n="publicationSource">Professor Lee’s publication list ↗</a></p>'
 body=''
+# category 순서는 검색의 type과 연결됩니다. 새 분류를 추가할 때 검색 코드도 함께 확인하세요.
 types=['international-journals','international-conferences','domestic-journals','domestic-conferences']
 body+='<div class="category-links">'+''.join(f'<a data-category-index="{i}" href="search.html?type={types[i]}">{g["category"]} ({len(g["items"])})</a>' for i,g in enumerate(groups))+'</div>'
 for i,g in enumerate(groups): body+=f'<section class="publication-group" id="category-{i}"><h2>{g["category"]}</h2><ul class="publications">'+''.join(f'<li id="publication-{i}-{j}"><div class="paper-citation">'+x+'</div></li>' for j,x in enumerate(g['items']))+'</ul></section>'

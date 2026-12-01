@@ -1,3 +1,10 @@
+/**
+ * 뉴스·갤러리 공통 스키마 / Collection schema
+ * 공통: id(읽기 시 문서ID), title(문자열), date(YYYY-MM-DD), revision(정수).
+ * 관리자 뉴스: body(문자열). 갤러리: image(허용 URL/이미지), caption(문자열).
+ * 주의: 저장소 뉴스 JSON의 title/body={ko,en} 구조와 Firebase 관리자 뉴스 구조는 다릅니다.
+ * 새 필드는 표시 코드·저장 검증·firestore.rules를 함께 확인한 뒤 추가해야 합니다.
+ */
 // News and gallery entries are stored individually so photos never inflate the homepage document.
 export const collectionKinds = {news:'newsItems', gallery:'galleryItems'};
 export function validGalleryImage(source) {

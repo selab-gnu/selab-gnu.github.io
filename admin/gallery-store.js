@@ -1,3 +1,11 @@
+/**
+ * 앨범 저장 / Gallery storage
+ * entry: {title,date,caption}, photos: [{image,caption?}], previous: 기존 사진 레코드 배열.
+ * 새 앨범은 previous=[], 수정은 기존 전체 사진을 전달합니다. 사진은 1~12장입니다.
+ * 날짜는 YYYY-MM-DD, image는 validGalleryImage가 허용하는 HTTPS/압축 이미지입니다.
+ * 기존 revision을 검사한 후 한 트랜잭션에서 교체합니다. 화면 코드에서 개별 저장하지 마세요.
+ * remove=true는 기존 앨범 전체 삭제입니다. 테스트는 모의 Firebase에서만 진행합니다.
+ */
 import {contentRef,runTransaction,serverTimestamp} from '../firebase-client.js';
 import {doc} from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 import {validGalleryImage} from '../collections.js';

@@ -1,3 +1,11 @@
+/**
+ * 멤버 공개 화면 / Member rendering
+ * profile: {id, name, html, bio, group, order, revision}. 저장 모델은 member-store.js 참조.
+ * group: current(현재), graduates(대학원 졸업생), undergraduates(학부 과거 구성원).
+ * 기존 ID는 유지합니다. 교수님 → PhD → MS → 학부 순서, 같은 과정 안에서는 order를 사용합니다.
+ * 정적 원본: data/멤버와기존페이지_Sections.json. 최신 개별 저장본: Firebase memberProfiles.
+ * 사진 기본값은 member-updates.js, 번역은 member-localization.js에서 보완합니다.
+ */
 import { clean } from './content.js';
 import {localized} from './i18n.js';
 import {supplementMemberUpdates} from './member-updates.js';

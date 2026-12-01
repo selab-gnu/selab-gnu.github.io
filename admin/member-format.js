@@ -1,3 +1,11 @@
+/**
+ * 멤버 입력 → 기존 소개 HTML 변환 / Member formatter
+ * fields.name은 필수. role(직무/과정), degree(학위), topic(연구주제), bio(자기소개),
+ * email, photo, homepage, department, institution, room, address, phone은 선택입니다.
+ * 이 함수는 HTML만 반환하며 멤버 ID·그룹·순서·권한을 저장하지 않습니다.
+ * 실제 추가/수정은 members.js → member-store.js, 공개 배치는 member-profiles.js입니다.
+ * 최신 Firebase 프로필이 있는 사람은 Sections.json만 수정해도 덮어쓸 수 없습니다.
+ */
 import { withMemberPhoto } from './member-photo.js';
 const escape = value => String(value || '').trim().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lines = value => escape(value).replace(/\r?\n/g, '<br>');

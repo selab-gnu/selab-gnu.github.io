@@ -1,3 +1,6 @@
+# 논문 날짜 정렬 / Publication ordering
+# 수정 위치는 data/논문분류_PublicationTags.json입니다. html을 논문 목록과 맞춥니다.
+# 날짜는 확인된 연/월/일까지만 저장하고, 같은 날짜는 기존 입력 순서를 보존합니다.
 """Date ordering shared by static generation and the publication data update."""
 import json
 import re

@@ -1,3 +1,11 @@
+/**
+ * 논문 입력 → 기존 HTML 인용문 변환 / Publication formatter
+ * 정적 논문 추가: data/논문_Publications.json의 해당 category.items에 추가합니다.
+ * 날짜·태그: data/논문분류_PublicationTags.json에 같은 html을 등록합니다.
+ * 여기서는 출력 양식만 담당합니다. 저장은 admin.js, 공개 정렬은 publication-tags.js입니다.
+ * fields: authors, paper-title, venue, year, volume, issue, pages, paper-link, pdf-link.
+ * 입력값을 escape하므로 태그를 직접 입력하지 마세요. 기존 항목의 원제·저자 표기는 보존합니다.
+ */
 const escape = value => String(value || '').trim().replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // Keep the existing HTML list storage compatible with the public site.

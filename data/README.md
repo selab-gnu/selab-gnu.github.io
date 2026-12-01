@@ -22,3 +22,68 @@
 `galleryItems`에 있을 수 있습니다. 이 폴더를 최신 Firebase 백업으로 간주하지 마세요.
 현재 편집 가능한 정적 갤러리 데이터 파일은 없으며, 사진 확보 전 작업은 보류입니다.
 JSON 필드명, 기존 ID, 논문 분류명과 원본 콘텐츠는 유지합니다.
+
+## 필드 설명과 추가 위치 / Field reference
+
+### 논문
+
+`논문_Publications.json`은 그룹 배열입니다. 기존 그룹의 `items` 끝에 새 인용문을 넣으면
+빌드가 확인된 날짜 기준으로 정렬합니다. 기존 그룹의 이름과 배열 순서는 바꾸지 마세요.
+
+| 필드 | 의미·수정 방법 |
+|---|---|
+| `category` | International Journals / International Conference / Domestic Journals / Domestic Conferences |
+| `items[]` | 저자·원제·게재지·권호·쪽수·날짜가 포함된 HTML 인용문 문자열 |
+| 분류 파일 `entries[].html` | 위 인용문과 동일한 문자열; 본문 수정 시 함께 수정 |
+| `tags` | SE/AI/AERO 배열, 근거 없으면 빈 배열 |
+| `date` | 확인된 YYYY 또는 YYYY-MM 또는 YYYY-MM-DD |
+| `category`, `sourceId` | 해당 분류와 출처 식별자. 기존 식별자는 유지 |
+
+직접 HTML을 작성하기 어렵다면 `admin/publication-format.js`의 `formatPaper(fields)`가
+기존 양식을 만드는 부분입니다. 저장과 표시 로직은 별도이므로 이 함수 수정만으로
+새 논문이 등록되는 것은 아닙니다.
+
+### 멤버
+
+| 수정 대상 | 위치·주의 사항 |
+|---|---|
+| 정적 소개 | `멤버와기존페이지_Sections.json`: `section`이 Members인 항목의 `html` |
+| 개별 프로필 | Firebase `memberProfiles`: 기존 `id` 유지, `name/html/bio/group/order/revision` 사용 |
+| 구분 | `current` / `graduates` / `undergraduates`; 마지막 두 그룹은 사진 없는 간결한 목록 |
+| 소개 양식 | `admin/member-format.js`의 `formatMember(fields)` |
+| 순서 | `member-profiles.js`의 `compareMembers`; 교수님·과정 순서와 기존 order 보존 |
+| 이메일 보완 | `멤버이메일_MemberEmails.json`: `memberId`, `names`, `group`, `email` |
+| 사진 | `assets/people/` 파일 + `member-updates.js` 연결 + `content.js` 경로 허용 확인 |
+
+새 사람의 이름·과정·사진을 예전 사람의 ID에 덮어쓰지 마세요. 졸업 처리도 사람을
+삭제하지 않고 그룹을 옮깁니다. 최신 개별 저장본이 있으면 정적 HTML보다 우선합니다.
+
+### 뉴스
+
+`뉴스_News.json`의 `entries`에 기존 기사 한 건의 구조를 복사해 추가합니다.
+
+| 필드 | 의미·수정 방법 |
+|---|---|
+| `id` | 고유한 기사 ID; 기존 기사는 수정해도 ID 유지 |
+| `date` | 확인된 기준 날짜 YYYY-MM-DD |
+| `title.ko`, `title.en` | 한·영 제목 |
+| `body.ko`, `body.en` | 한·영 요약 본문; HTML이 아닌 일반 텍스트 |
+| `source`, `sourceName` | 대표 출처 URL과 출처명 |
+| `sources[]` | `url`, 한·영 `name`, 한·영 링크 `label`을 담은 출처 목록 |
+| `dateKind` | event / publication / video; 날짜의 성격에 맞게 선택 |
+| `sourceAliases`, `titleAliases` | 과거 저장본과 연결하는 선택 필드; 기존 값은 보존 |
+| 파일 상단 `updatedAt` | 실제 데이터 수정일; 기사 발생일과 구분 |
+
+관리자 뉴스는 `body/title`이 문자열인 별도 구조입니다. 이 JSON의 이중 언어 객체를
+Firebase에 그대로 저장하지 마세요. 병합·중복 판정은 `news-data.js`에 있습니다.
+
+### 갤러리
+
+사진 자료가 없어 현재 추가 보류입니다. 코드 확인은 `admin/gallery-store.js`에서 시작하세요.
+`saveAlbum(entry, photos, previous)`의 `entry`는 제목·날짜·설명,
+`photos`는 `{image, caption?}` 배열, `previous`는 수정할 기존 사진 레코드 전체입니다.
+새 앨범은 `previous=[]`, 수정은 기존 레코드를 유지해 충돌 검사를 수행합니다.
+사진 순서·대표 사진은 `gallery-albums.js`, 크게 보기와 키보드는 `gallery-public.js`입니다.
+
+JSON 파일 안에는 `//`, `/* */`, 설명용 임의 필드를 넣지 마세요. 주석이 필요한 개발자는
+위 안내와 각 JavaScript/Python 파일 상단 주석을 참고하고, 내용 수정 후 빌드하세요.

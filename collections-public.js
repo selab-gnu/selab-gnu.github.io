@@ -1,3 +1,10 @@
+/**
+ * 뉴스 공개 목록 / News rendering
+ * 정적 추가 위치: data/뉴스_News.json의 entries. 필드 예시는 data/README.md 참조.
+ * title/body는 {ko,en}, date는 확인된 YYYY-MM-DD, id는 기존 항목과 중복되지 않게 지정합니다.
+ * 관리자 뉴스는 Firebase newsItems에 별도 저장되며 중복 기사는 news-data.js에서 병합합니다.
+ * 제목/출처를 바꿀 때는 기존 sourceAliases와 ID를 보존해 중복 표시를 막습니다.
+ */
 // 뉴스는 저장소와 Firebase를 병합합니다. 같은 기사는 관리자 저장본이 우선합니다.
 import {mergeNews} from './news-data.js';
 import {readEntries} from './collections.js';
