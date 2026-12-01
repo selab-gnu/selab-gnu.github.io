@@ -10,7 +10,7 @@ const root=path.resolve(__dirname,'..');
   page.on('pageerror',e=>errors.push(e.message));
   const home=fs.readFileSync(path.join(root,'data/홈소개_Home.html'),'utf8');
   const groups=JSON.parse(fs.readFileSync(path.join(root,'data/논문_Publications.json'),'utf8'));
-  await page.addInitScript(({home,groups})=>{window.fixture={version:1,home:home+'<div class="openlab-highlights"><h2>OLD DUPLICATE AREAS</h2></div>',members:'',groups,revision:1};},{home,groups});
+  await page.addInitScript(({home,groups})=>{window.fixture={version:1,home:home+'<h3 data-i18n="seminar">Meetings</h3><p data-i18n="seminarBody">Old meetings</p><div class="openlab-highlights"><h2>OLD DUPLICATE AREAS</h2></div>',members:'',groups,revision:1};},{home,groups});
   await page.route('**/*',async route=>{
    const url=new URL(route.request().url()),pathname=decodeURIComponent(url.pathname);
    if(pathname==='/firebase-client.js')return route.fulfill({contentType:'text/javascript',body:'export const contentRef={};export const getDoc=async()=>({exists:()=>true,data:()=>window.fixture});'});
@@ -25,6 +25,7 @@ const root=path.resolve(__dirname,'..');
    await page.waitForFunction(()=>document.querySelector('.principle-grid'));
    assert.equal(await page.locator('.research-area-card,.openlab-highlights').count(),0);
    assert(!(await page.locator('main').innerText()).includes('OLD DUPLICATE AREAS'));
+   assert.equal(await page.locator('#cloud-home [data-i18n=seminar],#cloud-home [data-i18n=seminarBody]').count(),0);
    assert.equal(await page.locator('#openlab-material').count(),1);
    assert.equal(await page.locator('#openlab-material a').count(),2);
    const rows=await page.locator('.principle-grid>div').evaluateAll(nodes=>nodes.map(e=>({y:e.getBoundingClientRect().top,border:getComputedStyle(e).borderTopWidth,bg:getComputedStyle(e).backgroundColor})));

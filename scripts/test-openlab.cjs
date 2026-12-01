@@ -23,7 +23,7 @@ const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json'
  assert.equal(await page.locator('nav[aria-label="Main navigation"] a').count(),6);
  assert.equal(await page.locator('.research-area-card').count(),0);
  assert(!(await page.locator('#cloud-home').textContent()).includes('Wednesdays'));
- assert((await page.locator('#cloud-home').textContent()).includes('월요일'));
+ assert.equal(await page.locator('#cloud-home [data-i18n=seminar],#cloud-home [data-i18n=seminarBody]').count(),0);
  assert.equal(await page.locator('#openlab-material').count(),1);assert.equal(await page.locator('#openlab-material a[href$=".pdf"]').getAttribute('target'),'_blank');assert.equal(await page.locator('#openlab-material a[download]').count(),1);assert((await page.locator('#openlab-material').innerText()).includes('37쪽'));
  await screenshot('home');
  await page.goto('http://localhost:8137/members.html');await page.waitForSelector('.member-faculty .member-portrait img');
@@ -52,6 +52,7 @@ const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json'
  assert(checks.stable&&checks.removed&&checks.custom&&!checks.unsafe);
  await page.goto('http://localhost:8137/research.html');await page.waitForFunction(()=>document.querySelector('html').lang==='ko');
  assert.equal(await page.locator('main>h1').textContent(),'연구실 소개');
+ assert((await page.locator('#life [data-i18n=scheduleBody]').innerText()).includes('월요일'));
  assert.equal(await page.locator('.research-area-card').count(),3);assert.equal(await page.locator('.research-project').count(),8);assert.equal(await page.locator('.research-timeline li').count(),11);assert.equal(await page.locator('.award-year li').count(),17);
  assert.equal(await page.locator('#openlab-material').count(),0);
  assert.equal(data.careerOutcomes.length,21);assert.equal(await page.locator('.career-outcome').count(),21);assert.equal(await page.locator('.career-organization').count(),13);assert.equal(await page.locator('.career-organization[open]').count(),0);assert.equal(await page.locator('.career-outcome:visible').count(),0);

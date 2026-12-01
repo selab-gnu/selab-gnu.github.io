@@ -20,7 +20,8 @@ if (document.querySelector('#cloud-home, .page-members .imported-content, .publi
     // 클라우드 홈 소개를 유지하되 연구 분야 중복을 제거하고 홈 발표자료 카드를 보존합니다.
     const material=home.querySelector('#openlab-material')?.cloneNode(true);
     const savedHome=new DOMParser().parseFromString(d.home,'text/html');
-    savedHome.querySelectorAll('.openlab-highlights').forEach(section=>section.remove());
+    // 이전 클라우드 홈의 미팅·세미나도 제거합니다. 일정은 Research & Lab의 정기 일정에 통합합니다.
+    savedHome.querySelectorAll('.openlab-highlights,[data-i18n="seminar"],[data-i18n="seminarBody"]').forEach(section=>section.remove());
     home.innerHTML=clean(savedHome.body.innerHTML);
     // 정제 과정에서 지워진 레이아웃 클래스는 알려진 번역 표식을 기준으로만 복원합니다.
     home.querySelector('[data-i18n="homeTitle"]')?.closest('div')?.classList.add('home-introduction');
