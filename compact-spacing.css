@@ -18,8 +18,37 @@ main>h1{margin-bottom:10px;padding-bottom:8px}
 .research-area-card p:last-child{margin-bottom:0}
 .research-project{padding:22px}
 .member-group-heading{margin-top:10px!important;margin-bottom:14px}
+/* Home: principles are a plain vertical text list, including saved Firebase HTML. */
+.page-home .home-introduction{margin:0 0 12px;padding:0 0 10px}
+.page-home .home-introduction .eyebrow{margin:0 0 6px}
+.page-home .home-introduction h2{margin:6px 0 8px;font-size:27px}
+.page-home .home-introduction>p:last-child{margin-bottom:0}
+.page-home .principle-grid{display:block;margin:12px 0 20px}
+.page-home .principle-grid>div{padding:0;margin:0 0 14px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.page-home .principle-grid h4{margin:0 0 3px}
+.page-home .principle-grid p{margin:0;line-height:1.65}
+.page-home .principle-grid a{display:inline-block;margin-top:3px}
+.page-home .openlab-material{margin:14px 0 22px}
+/* Dense lists: preserve citation text size and links, remove repeated divider whitespace. */
+.page-publications .publications li{margin:0 0 12px;padding:0;border:0;line-height:1.65}
+.page-publications .paper-citation{display:inline;max-width:none}
+.page-publications .publications .paper-tags{display:inline-flex;margin:0 0 0 8px;gap:4px;vertical-align:baseline}
+.page-publications .publications .paper-tag{padding:0 6px}
+.page-publications .publication-group>h2{margin-top:20px;margin-bottom:10px}
+.page-publications #latest-publications{margin-bottom:16px}
+.page-publications #latest-publications ol{border:0}
+.page-publications #latest-publications li{padding:7px 0;border:0}
+.search-result-list li{padding:10px 0;border-bottom:0}
+.search-result-list h3{margin:3px 0 5px}
+.search-result-list .paper-tags{margin:3px 0 5px}
+.news-grid{gap:14px}
+.news-card{padding:18px}
+.news-card h2{margin:8px 0 10px}
+.news-card .news-body{line-height:1.7}
+.news-source-links{margin-top:10px}
 @media(max-width:1000px){.openlab-section{scroll-margin-top:130px}}
 @media(max-width:600px){
+ .page-home .home-introduction h2{font-size:24px}
  .site{margin-top:4px;padding-top:10px}
  header{gap:6px 10px;padding-bottom:6px}
  .brand-logo{width:156px}

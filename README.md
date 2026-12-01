@@ -25,7 +25,8 @@ GitHub 원본을 고쳐도 Firebase 저장본이 우선하는 화면은 즉시 �
 | 사진 연결·프로필 보완 | `member-updates.js`, `assets/people/` |
 | 한·영 뉴스 | `data/뉴스_News.json` 및 관리자 저장본 `newsItems` |
 | 갤러리 | 관리자 화면 / Firebase `galleryItems` — 사진 확보 전 보류 |
-| 홈 소개 | `data/홈소개_Home.html` |
+| 홈 소개·원칙 | `data/홈소개_Home.html` |
+| 홈 발표자료(PDF/PPT) | `scripts/openlab_content.py`의 `home_material()` |
 | 연구실 소개·수상·진출 사례 | `data/연구실소개_OpenLab.json` |
 | 공통 페이지 생성 | `scripts/build.py` |
 | 한·영 UI | `i18n.js` |

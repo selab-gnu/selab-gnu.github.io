@@ -16,7 +16,22 @@ if (document.querySelector('#cloud-home, .page-members .imported-content, .publi
    if (!validContent(d)) throw Error('Invalid content');
    const home = document.querySelector('#cloud-home');
    const members = document.querySelector('.page-members .imported-content');
-   if (home && !/This homepage is under (?:the )?construction/i.test(d.home)){const highlights=home.querySelector('.openlab-highlights')?.cloneNode(true);home.innerHTML=clean(d.home);if(highlights&&!home.querySelector('.openlab-highlights')){const intro=home.querySelector('.home-introduction');if(intro)intro.after(highlights);else home.prepend(highlights);}}
+   if (home && !/This homepage is under (?:the )?construction/i.test(d.home)){
+    // 클라우드 홈 소개를 유지하되 연구 분야 중복을 제거하고 홈 발표자료 카드를 보존합니다.
+    const material=home.querySelector('#openlab-material')?.cloneNode(true);
+    const savedHome=new DOMParser().parseFromString(d.home,'text/html');
+    savedHome.querySelectorAll('.openlab-highlights').forEach(section=>section.remove());
+    home.innerHTML=clean(savedHome.body.innerHTML);
+    // 정제 과정에서 지워진 레이아웃 클래스는 알려진 번역 표식을 기준으로만 복원합니다.
+    home.querySelector('[data-i18n="homeTitle"]')?.closest('div')?.classList.add('home-introduction');
+    const principles=home.querySelector('[data-i18n="principles"]')?.nextElementSibling;
+    if(principles?.tagName==='DIV')principles.classList.add('principle-grid');
+    if(material){
+     home.querySelectorAll('#openlab-material').forEach(section=>section.remove());
+     const intro=home.querySelector('.home-introduction');
+     if(intro)intro.after(material);else home.prepend(material);
+    }
+   }
    if (members) {
      if (d.memberDirectoryVersion===1) {
       const { readProfiles } = await import('./admin/member-store.js');

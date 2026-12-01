@@ -15,9 +15,9 @@ def research_cards(data):
         dual('h3',area['title'])+dual('p',area['body'])+dual('p',area['topics'],'area-topics')+'</article>'
         for area in data['areas'])+'</div>'
 
-def home_highlights(data):
-    return '<section class="openlab-highlights" aria-labelledby="openlab-home-title"><p class="eyebrow">SE × AI × AERO</p><h2 id="openlab-home-title" data-i18n="researchOverview">Research overview</h2>'+research_cards(data)+\
-        '<div class="openlab-home-links"><a href="research.html#projects" data-i18n="seeProjects">Explore research</a><a href="research.html#awards" data-i18n="seeAwards">Awards & achievements</a><a href="research.html#join" data-i18n="seeJoin">Joining the lab</a></div></section>'
+def home_material():
+    # 발표자료는 홈에서만 표시합니다. 연구 분야 상세는 Research & Lab에 둡니다.
+    return '<section id="openlab-material" class="openlab-material" aria-labelledby="openlab-material-title"><img src="assets/documents/2026-openlab-cover.jpg" width="960" height="540" alt="2026 Open Lab presentation cover" loading="lazy"><div>'+dual('h2',label('2026 오픈랩 발표자료','2026 Open Lab presentation')).replace('<h2>','<h2 id="openlab-material-title">')+dual('p',label('교수님 소개부터 연구 주제, 연구실 생활과 진출 사례까지 발표자료 전체를 확인하세요.','Explore the full presentation covering the professor, research, lab life and alumni pathways.'))+dual('p',label('한국어 자료 · 37쪽 · PDF 약 2.8MB / 원본 PPT 약 83MB','Korean presentation · 37 pages · PDF 2.8 MB / original PPT 83 MB'),'material-meta')+'<div class="material-actions"><a href="assets/documents/2026-openlab.pdf" target="_blank" rel="noopener">'+dual('span',label('PDF 바로 보기 ↗','View PDF ↗'))+'</a><a href="https://github.com/selab-gnu/selab-gnu.github.io/releases/download/openlab-2026-materials/2026-openlab.pptx" download="SEA-Lab-2026-OpenLab.pptx">'+dual('span',label('원본 PPT 다운로드','Download original PPT'))+'</a></div></div></section>'
 
 def research_page(data):
     body='<p class="research-page-intro" data-i18n="openlabIntro">Intelligent software engineering at the intersection of software engineering, AI and aviation.</p>'
@@ -25,7 +25,6 @@ def research_page(data):
         f'<a href="#{anchor}" data-i18n="{key}">{fallback}</a>' for anchor,key,fallback in [
             ('areas','researchOverview','Research areas'),('projects','featuredProjects','Featured research'),('journey','researchJourney','Research journey'),('awards','awardsTitle','Awards'),('life','labLife','Lab life'),('careers','careerPaths','Career paths'),('join','joinTitle','Join the lab')])+'</nav>'
     body+='<section id="areas" class="openlab-section"><h2 data-i18n="researchOverview">Research areas</h2>'+research_cards(data)+'</section>'
-    body+='<section id="openlab-material" class="openlab-material" aria-labelledby="openlab-material-title"><img src="assets/documents/2026-openlab-cover.jpg" width="960" height="540" alt="2026 Open Lab presentation cover" loading="lazy"><div>'+dual('h2',label('2026 오픈랩 발표자료','2026 Open Lab presentation')).replace('<h2>','<h2 id="openlab-material-title">')+dual('p',label('교수님 소개부터 연구 주제, 연구실 생활과 진출 사례까지 발표자료 전체를 확인하세요.','Explore the full presentation covering the professor, research, lab life and alumni pathways.'))+dual('p',label('한국어 자료 · 37쪽 · PDF 약 2.8MB / 원본 PPT 약 83MB','Korean presentation · 37 pages · PDF 2.8 MB / original PPT 83 MB'),'material-meta')+'<div class="material-actions"><a href="assets/documents/2026-openlab.pdf" target="_blank" rel="noopener">'+dual('span',label('PDF 바로 보기 ↗','View PDF ↗'))+'</a><a href="https://github.com/selab-gnu/selab-gnu.github.io/releases/download/openlab-2026-materials/2026-openlab.pptx" download="SEA-Lab-2026-OpenLab.pptx">'+dual('span',label('원본 PPT 다운로드','Download original PPT'))+'</a></div></div></section>'
     body+='<section id="projects" class="openlab-section"><h2 data-i18n="featuredProjects">Featured research</h2><p data-i18n="projectsIntro">Selected studies introduced in the 2026 Open Lab presentation.</p><div class="project-grid">'
     for project in data['projects']:
         venue=label(project['venue'],'KSAS Spring Conference 2026' if project['venue']=='한국항공우주학회 춘계학술대회 2026' else project['venue'])
