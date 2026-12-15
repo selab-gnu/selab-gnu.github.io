@@ -1,3 +1,4 @@
+// 공개 이메일은 아이디 at 도메인으로 표시합니다. 원본 주소·복원 규칙은 보존합니다.
 const validEmail=value=>typeof value==='string'&&/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(value);
 const addressPattern=/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/ig;
 const encode=email=>btoa(email);
@@ -6,7 +7,7 @@ const contactSelector='span[data-email-token],span[data-email-user][data-email-d
 function readContact(wrapper){
  try{const email=wrapper.dataset.emailToken?decode(wrapper.dataset.emailToken):atob(wrapper.dataset.emailUser)+'@'+atob(wrapper.dataset.emailDomain);return validEmail(email)?email:null;}catch{return null;}
 }
-function contact(email,display=false){const wrapper=document.createElement('span');wrapper.className='email-contact';const [user,domain]=email.split('@');wrapper.dataset.emailUser=encode(user);wrapper.dataset.emailDomain=encode(domain);wrapper.textContent=display?user+'@'+domain:'Email';return wrapper;}
+function contact(email,display=false){const wrapper=document.createElement('span');wrapper.className='email-contact';const [user,domain]=email.split('@');wrapper.dataset.emailUser=encode(user);wrapper.dataset.emailDomain=encode(domain);wrapper.textContent=display?user+' at '+domain:'Email';return wrapper;}
 // Tokens deter simple address scrapers. They are reversible, not encryption or access control.
 export function protectEmails(root,display=true){
  if(!root)return;

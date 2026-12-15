@@ -9,7 +9,7 @@
 import { clean } from './content.js';
 import {localized} from './i18n.js';
 import {supplementMemberUpdates} from './member-updates.js';
-import {protectEmailMarkup,restoreEmailMarkup} from './email-privacy.js';
+import {protectEmailMarkup,restoreEmailMarkup} from './email-privacy.js?v=20261215-at';
 import {bilingualText,memberName,bilingualProfileDetails,visibleMembers,canonicalMemberName} from './member-localization.js';
 
 export const memberGroups = {
@@ -76,7 +76,10 @@ function memberCard(profile){
  const mail=content.querySelector('a[href^="mailto:"]');if(mail){const contact=document.createElement('p');contact.className='member-email';contact.append(mail.cloneNode(true));copy.append(contact);}
  const topic=text.match(/Research Topic\s*:\s*([^\n]+)/i)?.[1]?.trim();if(topic){const topicBox=document.createElement('p');topicBox.className='member-topic';const label=localized(document.createElement('strong'),'topic');topicBox.append(label,document.createElement('br'),bilingualText('span',topic));copy.append(topicBox);}
  if(profile.bio)copy.append(bilingualText('p',profile.bio,'member-biography'));
+ // 교수님은 위의 소개·연락처·접이식 이력으로 충분하므로 중복 원문은 카드에 반복하지 않습니다.
+ if(!isFaculty(profile)){
  const details=document.createElement('div');details.className='member-details';content.querySelectorAll('a[href^="mailto:"]').forEach(el=>el.replaceWith(el.textContent));details.append(bilingualProfileDetails(content,profile.name));copy.append(details);
+ }
  card.append(portrait,copy);return protectEmailMarkup(card.outerHTML);
 }
 export function renderProfiles(profiles) {

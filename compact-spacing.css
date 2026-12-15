@@ -23,6 +23,15 @@ main>h1{margin-bottom:10px;padding-bottom:8px}
 .research-area-card p:last-child{margin-bottom:0}
 .research-project{padding:22px}
 .member-group-heading{margin-top:10px!important;margin-bottom:14px}
+/* Faculty: retain core contact/research information without repeating the legacy biography. */
+.member-profile.member-faculty{padding:18px;gap:16px}
+.member-faculty .member-portrait{width:80px;flex-basis:80px;height:100px}
+.member-faculty .member-card-heading h3{font-size:20px;margin-bottom:4px}
+.member-faculty .member-copy>p{margin-bottom:6px;line-height:1.6}
+.member-faculty .member-copy>a{margin-bottom:4px}
+.member-faculty .member-copy .professor-history{margin:6px 0}
+.member-faculty .member-topic{margin-top:6px}
+@media(max-width:600px){.member-profile.member-faculty{padding:15px;gap:12px}.member-faculty .member-portrait{width:70px;flex-basis:70px;height:90px}}
 /* Home: principles are a plain vertical text list, including saved Firebase HTML. */
 .page-home .home-introduction{margin:0 0 12px;padding:0 0 10px}
 .page-home .home-introduction .eyebrow{margin:0 0 6px}

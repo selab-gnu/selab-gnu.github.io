@@ -4,7 +4,7 @@
  * 홈/논문: contentRef 문서, 개별 멤버: memberProfiles. 읽기 자체는 DB에 저장하지 않습니다.
  * 완전 정적 전환을 하려면 최신 데이터 백업/이관이 먼저이며, 여기만 지우면 누락될 수 있습니다.
  */
-import { renderProfiles } from './member-profiles.js';
+import { renderProfiles } from './member-profiles.js?v=20261215-faculty';
 import { clean, validContent } from './content.js';
 import {getLanguage,t} from './i18n.js';
 if (document.querySelector('#cloud-home, .page-members .imported-content, .publication-group')) {
@@ -47,7 +47,7 @@ if (document.querySelector('#cloud-home, .page-members .imported-content, .publi
       }
      } else {
        const {loadMemberEmails,supplementMemberEmails}=await import('./member-emails.js');
-       const {splitLegacyMembers}=await import('./member-profiles.js');
+       const {splitLegacyMembers}=await import('./member-profiles.js?v=20261215-faculty');
        members.innerHTML=renderProfiles(supplementMemberEmails(splitLegacyMembers(d.members),await loadMemberEmails()));
      }
    }
