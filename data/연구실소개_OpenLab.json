@@ -89,7 +89,14 @@
         "en": "RAG- and MCP-based multi-agent CAD autocoding for fixture design."
       },
       "query": "치공구 설계를 위한 RAG-MCP 기반 멀티 에이전트 FreeCAD 오토코딩 시스템",
-      "venue": "KCSE 2026"
+      "venue": "KCSE 2026",
+      "links": [
+        {
+          "kind": "paper",
+          "url": "https://kcse.sigsoft.or.kr/proceedings/2026/pdf/kcse2026-046.pdf",
+          "verifiedAt": "2026-12-15"
+        }
+      ]
     },
     {
       "slide": 20,
@@ -117,7 +124,19 @@
         "en": "Use modification frequencies from similar bug reports to support bug localization."
       },
       "query": "An MCP Tool for Bug Localization by Leveraging Modification Frequencies of Similar Bug Reports",
-      "venue": "IEEE Access · 2026"
+      "venue": "IEEE Access · 2026",
+      "links": [
+        {
+          "kind": "paper",
+          "url": "https://ieeexplore.ieee.org/abstract/document/11397350",
+          "verifiedAt": "2026-12-15"
+        },
+        {
+          "kind": "code",
+          "url": "https://github.com/jongsunahn/BUGFS",
+          "verifiedAt": "2026-12-15"
+        }
+      ]
     },
     {
       "slide": 22,
@@ -799,5 +818,11 @@
       "Cutback": "https://cutback.video/",
       "JENTI": "https://jenti.ai/"
     }
+  },
+  "researchConnection": {
+    "ko": "소프트웨어공학으로 개발·검증의 기반을 만들고, AI로 분석과 자동화를 돕습니다. 이를 드론·자율비행의 안전성 문제에 적용하며 개발 생산성과 소프트웨어 품질을 함께 연구합니다.",
+    "en": "Software engineering provides the foundations for development and verification; AI supports analysis and automation. We apply these methods to drone and autonomous-flight safety, studying developer productivity alongside software quality.",
+    "source": "https://saleese.github.io/",
+    "checkedAt": "2026-12-15"
   }
 }

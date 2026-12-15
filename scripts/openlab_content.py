@@ -20,7 +20,7 @@ def home_material():
     return '<section id="openlab-material" class="openlab-material" aria-labelledby="openlab-material-title"><img src="assets/documents/2026-openlab-cover.jpg" width="960" height="540" alt="2026 Open Lab presentation cover" loading="lazy"><div>'+dual('h2',label('2026 오픈랩 발표자료','2026 Open Lab presentation')).replace('<h2>','<h2 id="openlab-material-title">')+dual('p',label('교수님 소개부터 연구 주제, 연구실 생활과 진출 사례까지 발표자료 전체를 확인하세요.','Explore the full presentation covering the professor, research, lab life and alumni pathways.'))+dual('p',label('한국어 자료 · 37쪽 · PDF 약 2.8MB / 원본 PPT 약 83MB','Korean presentation · 37 pages · PDF 2.8 MB / original PPT 83 MB'),'material-meta')+'<div class="material-actions"><a href="assets/documents/2026-openlab.pdf" target="_blank" rel="noopener">'+dual('span',label('PDF 바로 보기 ↗','View PDF ↗'))+'</a><a href="https://github.com/selab-gnu/selab-gnu.github.io/releases/download/openlab-2026-materials/2026-openlab.pptx" download="SEA-Lab-2026-OpenLab.pptx">'+dual('span',label('원본 PPT 다운로드','Download original PPT'))+'</a></div></div></section>'
 
 def research_page(data):
-    body='<p class="research-page-intro" data-i18n="openlabIntro">Intelligent software engineering at the intersection of software engineering, AI and aviation.</p>'
+    body=dual('p',data['researchConnection'],'research-page-intro research-connection')
     body+='<nav class="research-section-nav" aria-label="Research page sections">'+''.join(
         f'<a href="#{anchor}" data-i18n="{key}">{fallback}</a>' for anchor,key,fallback in [
             ('areas','researchOverview','Research areas'),('projects','featuredProjects','Featured research'),('journey','researchJourney','Research journey'),('awards','awardsTitle','Awards'),('life','labLife','Lab life'),('careers','careerPaths','Career paths'),('join','joinTitle','Join the lab')])+'</nav>'
@@ -28,7 +28,17 @@ def research_page(data):
     body+='<section id="projects" class="openlab-section"><h2 data-i18n="featuredProjects">Featured research</h2><p data-i18n="projectsIntro">Selected studies introduced in the 2026 Open Lab presentation.</p><div class="project-grid">'
     for project in data['projects']:
         venue=label(project['venue'],'KSAS Spring Conference 2026' if project['venue']=='한국항공우주학회 춘계학술대회 2026' else project['venue'])
-        body+='<article class="research-project"><p class="project-area">'+escape(project['area'])+'</p>'+dual('h3',project['title'])+dual('p',project['body'])+dual('p',venue,'project-venue')+'<a href="search.html?q='+quote(project['query'])+'" data-i18n="findRelatedPaper">Find related publication ↗</a></article>'
+        # 확인된 논문·코드만 직접 연결합니다. 미확인 자료는 기존 논문 검색을 유지합니다.
+        links=project.get('links',[])
+        resources=''
+        for resource in links:
+            if not resource['url'].startswith('https://'):
+                raise ValueError('Research resource links must use HTTPS')
+            caption=label('논문 보기 ↗','Paper ↗') if resource['kind']=='paper' else label('코드 보기 ↗','Code ↗')
+            resources+='<a href="'+escape(resource['url'],quote=True)+'">'+dual('span',caption)+'</a>'
+        if not links:
+            resources='<a href="search.html?q='+quote(project['query'])+'" data-i18n="findRelatedPaper">Find related publication ↗</a>'
+        body+='<article class="research-project"><p class="project-area">'+escape(project['area'])+'</p>'+dual('h3',project['title'])+dual('p',project['body'])+dual('p',venue,'project-venue')+'<div class="project-resource-links">'+resources+'</div></article>'
     body+='</div></section>'
     body+='<section id="journey" class="openlab-section"><h2 data-i18n="researchJourney">Research journey</h2><ol class="research-timeline">'
     for milestone in data['milestones']:

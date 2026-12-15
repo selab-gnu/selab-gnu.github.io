@@ -7,6 +7,8 @@ body:not(.page-home) header .language-switch{margin:0;align-self:auto}
 .site-masthead{padding:6px 0;margin-bottom:12px;gap:12px}
 main>h1{margin-bottom:10px;padding-bottom:8px}
 .research-page-intro,.collection-intro,.search-intro{margin-bottom:8px}
+.research-connection{max-width:980px;line-height:1.65}
+.project-resource-links{display:flex;flex-wrap:wrap;gap:6px 16px}
 .research-section-nav{margin:8px 0 12px;padding:8px 0;gap:6px}
 .openlab-section{margin-top:30px;margin-bottom:26px;scroll-margin-top:80px}
 #areas.openlab-section{margin-top:0}

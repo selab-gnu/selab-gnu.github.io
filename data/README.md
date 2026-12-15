@@ -27,6 +27,14 @@ JSON 필드명, 기존 ID, 논문 분류명과 원본 콘텐츠는 유지합니�
 
 ## 필드 설명과 추가 위치 / Field reference
 
+### 연구 분야 연결·대표 연구
+
+`연구실소개_OpenLab.json`의 `researchConnection.ko/en`은 분야 연결을 설명하는 짧은 문장입니다.
+`source`와 `checkedAt`에 근거와 확인일을 남깁니다. `projects[].links`는 선택 필드이며
+`{kind: "paper" 또는 "code", url: "확인된 HTTPS 주소", verifiedAt: "YYYY-MM-DD"}`를 사용합니다.
+해당 연구와 일치하는 원문·저자 공개 저장소만 연결하고, 확인되지 않으면 필드를 생략합니다.
+생략한 연구는 기존 관련 논문 검색으로 연결됩니다. 카드 설명은 한두 문장으로 유지하세요.
+
 ### 논문
 
 `논문_Publications.json`은 그룹 배열입니다. 기존 그룹의 `items` 끝에 새 인용문을 넣으면
