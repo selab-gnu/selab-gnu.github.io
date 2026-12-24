@@ -19,7 +19,8 @@ const suppliedPhotos=[
 export function supplementMemberUpdates(profiles){return profiles.map(profile=>{
  let updated=profile;
  // Owner-confirmed former doctoral members belong in the graduate alumni list.
- if(profile.group==='current'&&/^(?:taehwan\s+kim|kim\s+taehwan|김태환|hyug\s+jang|jang\s+hyug|장혁)$/i.test(profile.name.replace(/\s+/g,' ').trim()))updated={...profile,group:'graduates',order:Math.max(0,...profiles.filter(p=>p.group==='graduates').map(p=>p.order||0))+1+profile.order};
+ if(profile.group==='current'&&/^(?:taehwan\s+kim|kim\s+taehwan|김태환|hyug\s+jang|jang\s+hyug|장혁|heetae\s+cho|cho\s+heetae|조희태)$/i.test(profile.name.replace(/\s+/g,' ').trim()))updated={...profile,group:'graduates',order:Math.max(0,...profiles.filter(p=>p.group==='graduates').map(p=>p.order||0))+1+profile.order};
+ if(updated.group==='graduates'&&/^(?:heetae\s+cho|cho\s+heetae|조희태)$/i.test(profile.name.trim()))updated={...updated,html:updated.html.replace(/PhD Student/gi,'PhD graduated').replace(/박사과정/g,'박사 졸업')};
  const supplied=suppliedPhotos.find(photo=>photo.name.test(profile.name.replace(/\s+/g,' ').trim()));
  if(supplied){
   const doc=new DOMParser().parseFromString(clean(profile.html),'text/html');

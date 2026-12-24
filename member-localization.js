@@ -7,6 +7,7 @@ const names=[
 const nameIndex=new Map(names.flatMap(([en,ko,...aliases])=>[en,ko,...aliases].map(name=>[key(name),{en,ko}])));
 export const canonicalMemberName=(name,language=getLanguage())=>nameIndex.get(key(name))?.[language]||name;
 const phrases=[
+ ['PhD graduated','박사 졸업'],
  ['MS graduated, PhD Student','석사 졸업 · 박사과정'],['Undergraduate Research Student','학부연구생'],['PhD Student','박사과정'],['MS Student','석사과정'],['Professor','교수'],
  ['Department of Aerospace and Software Engineering','항공우주및소프트웨어공학부'],['Department of AI Convergence Engineering','AI융합공학과'],['Department of Software Engineering','소프트웨어공학과'],['Gyeongsang National University','경상국립대학교'],['Gyeongsang National University','경상국립대'],
  ['Jinjudaero 501, Jinju City, South Gyeongsang Province, Korea, 52828.','경상남도 진주시 진주대로 501, 52828'],

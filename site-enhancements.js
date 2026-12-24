@@ -1,5 +1,5 @@
 import {setupLanguage,applyLanguage,t,localized,getLanguage,languageURL} from './i18n.js';
-import {renderProfiles,splitLegacyMembers} from './member-profiles.js?v=20261215-faculty';
+import {renderProfiles,splitLegacyMembers} from './member-profiles.js?v=alumni-heetae';
 import {loadMemberEmails,supplementMemberEmails} from './member-emails.js';
 import {setupEmailPrivacy,protectEmails} from './email-privacy.js?v=20261215-at';
 setupLanguage();

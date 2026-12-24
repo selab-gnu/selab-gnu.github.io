@@ -8,9 +8,9 @@
  */
 import { clean } from './content.js';
 import {localized} from './i18n.js';
-import {supplementMemberUpdates} from './member-updates.js';
+import {supplementMemberUpdates} from './member-updates.js?v=alumni-heetae';
 import {protectEmailMarkup,restoreEmailMarkup} from './email-privacy.js?v=20261215-at';
-import {bilingualText,memberName,bilingualProfileDetails,visibleMembers,canonicalMemberName} from './member-localization.js';
+import {bilingualText,memberName,bilingualProfileDetails,visibleMembers,canonicalMemberName} from './member-localization.js?v=alumni-heetae';
 
 export const memberGroups = {
   current: 'Current Members',
