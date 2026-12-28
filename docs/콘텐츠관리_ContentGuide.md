@@ -66,16 +66,16 @@ Firebase `galleryItems`, 개별 멤버는 `memberProfiles`에 저장됩니다.
 기사 날짜가 불명확하면 임의의 1월 1일을 만들지 말고 담당자에게 확인합니다.
 Firebase의 같은 기사 저장본이 우선할 수 있으므로 공개 검색에서도 확인하세요.
 
-## 갤러리 추가 / Gallery — 현재 보류
+## 갤러리 추가 / Gallery
 
-사진 확보 전 보류합니다. 온라인 편집 종료 후의 사진 등록은 공개 갤러리 데이터를 백업·이관한 뒤 저장소 방식으로 구현해야 합니다. 저장소에
-`Gallery.json`을 새로 만들어도 현재 화면과 자동 연결되지 않습니다.
-Firebase 각 사진 레코드는 제목(title), 날짜(date), 설명(caption), 이미지(image),
-수정 버전(revision) 등을 사용하며 앨범 단위 저장은 `admin/gallery-store.js`가 담당합니다.
-제목·날짜가 같은 사진은 같은 행사로 묶이므로 서로 다른 행사에 같은 값을 쓰지 마세요.
-현재 관리자 제한은 앨범당 1~12장입니다. 실명·행사·날짜·공개 동의를 확인하고,
-관련 없는 인물 이름이나 행사 설명을 추정하지 않습니다.
-사진 확대, 설명 가독성, 대표 사진, Esc 닫기, 방향키·스페이스 넘김을 확인합니다.
+사용자가 제공한 행사 사진은 `data/갤러리_Gallery.json`의 entries와 `assets/gallery/`에서 관리합니다.
+사진별 id/title/titleEn/date/caption/captionEn/image/revision을 기존 형식대로 기재합니다.
+image 경로는 `assets/gallery/행사슬러그/photo-01.jpg` 형식입니다. 원본 JPEG는 변경 없이 복사합니다.
+sourceFile과 sha256은 원본 추적용이며 사용자가 확인한 행사명·날짜를 사용합니다.
+같은 제목·날짜가 하나의 앨범이고 ID순 첫 사진이 대표 사진입니다.
+기존 Firebase 앨범은 병합해 유지합니다. 새 자료는 DB에 저장하지 않습니다.
+행사명·촬영일이 확인되지 않은 사진은 담당자 확인 전 게시하지 마세요.
+`node scripts/test-gallery-supplied.cjs`로 원본 해시·앨범·한영 표시·확대·키보드를 점검합니다.
 
 ## 미리보기·점검·배포
 

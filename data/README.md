@@ -12,6 +12,7 @@
 | `멤버와기존페이지_Sections.json` | 정적 멤버·이전 페이지 원문 | `sections.json` |
 | `멤버이메일_MemberEmails.json` | 확인된 공개 이메일 보완 | `member-emails.json` |
 | `뉴스_News.json` | 한·영 뉴스와 출처 | `news-curated.json` |
+| `갤러리_Gallery.json` | 제공된 행사 사진과 한·영 앨범 정보 | 해당 없음 |
 | `연구실소개_OpenLab.json` | 연구 분야·연혁·수상·진출 사례 | `openlab.json` |
 
 기존 브라우저 캐시와 공유 경로를 보존하기 위해 빌드가 구 영문 경로에도 같은 내용을 복사합니다.
@@ -20,7 +21,10 @@
 
 최신 개별 멤버는 Firebase `memberProfiles`, 관리자 뉴스는 `newsItems`, 갤러리는
 `galleryItems`에 있을 수 있습니다. 이 폴더를 최신 Firebase 백업으로 간주하지 마세요.
-현재 편집 가능한 정적 갤러리 데이터 파일은 없으며, 사진 확보 전 작업은 보류입니다.
+갤러리는 저장소 사진과 기존 Firebase 사진을 함께 보여줍니다. 새 사진은 `갤러리_Gallery.json`의
+entries에 기존 형식으로 추가하고 `assets/gallery/행사슬러그/photo-01.jpg` 형태로 보관합니다.
+같은 title/date가 하나의 앨범이며 ID 순서의 첫 사진이 대표 사진입니다.
+titleEn/captionEn은 영문 표시, sourceFile/sha256은 원본 추적용입니다. 날짜는 전달된 행사 정보로 확인합니다.
 JSON 필드명, 기존 ID, 논문 분류명과 원본 콘텐츠는 유지합니다. 공개 이메일은 `아이디 at 도메인`으로 표시하며 원본 주소는 보존합니다.
 
 온라인 로그인·관리자 화면은 종료했습니다. 아래 `admin/` 소스는 기존 저장 형식을 이해하기 위한 참고이며, 해당 편집 화면을 다시 제공하지 않습니다. 기존 Firebase 조회 자료는 보존 중입니다.
