@@ -398,5 +398,11 @@
       "sourceFile": "20240522 국방기술품질원 MUM-T 착수보고회/KakaoTalk_20240531_093308374_13.jpg",
       "sha256": "e046bde8e861186b60135b317face835f376e3fd1a5ffa08f4c35c90488edde3"
     }
+  ],
+  "excludedCloudIds": [
+    "a2b5daa2-90ec-40b9-8574-4a41c6be3e7e",
+    "a5b4e923-4ef3-40dc-be18-c58ee6dd1202",
+    "album_7f972b0f-f759-4b06-b0ac-4673f76f8eee_00",
+    "album_7f972b0f-f759-4b06-b0ac-4673f76f8eee_01"
   ]
 }

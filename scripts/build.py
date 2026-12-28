@@ -76,7 +76,7 @@ unified='<p id="unified-intro"></p><form id="unified-form" class="site-search-fo
 for kind,label in [('publications','Publications'),('news','News'),('gallery','Gallery'),('members','Members'),('pages','Home & research')]:
  unified+=f'<section id="unified-{kind}" class="search-result-section" aria-labelledby="unified-{kind}-heading"><h2 id="unified-{kind}-heading">{label}</h2><p role="status"></p><ul class="search-result-list"></ul></section>'
 unified+='</div>'
-(root/'site-search.html').write_text(page('Site search',unified,'Site search').replace('<script type="module" src="public-content.js?v=alumni-heetae"></script>','<script type="module" src="site-search.js?v=supplied-albums-v1"></script>'),encoding='utf-8')
+(root/'site-search.html').write_text(page('Site search',unified,'Site search').replace('<script type="module" src="public-content.js?v=alumni-heetae"></script>','<script type="module" src="site-search.js?v=drive-gallery-v2"></script>'),encoding='utf-8')
 
 for title,path,description,kind in [('News','news.html','연구실의 소식과 활동을 전합니다.','news'),('Gallery','gallery.html','함께 연구하고 성장하는 연구실의 순간들입니다.','gallery')]:
  body='<p class="collection-intro" data-i18n="'+kind+'Intro">'+description+'</p><p id="collection-status" role="status">등록된 게시물을 불러오는 중입니다…</p><div id="collection-items" class="'+kind+'-grid"></div>'
@@ -86,4 +86,4 @@ for title,path,description,kind in [('News','news.html','연구실의 소식과 
 
  if kind=='gallery':body=body.replace('<div class="gallery-toolbar">','<details id="gallery-search-tools" class="page-search-tools"><summary><span data-lang="en">Search albums</span><span data-lang="ko" hidden>앨범 검색</span></summary><div class="gallery-toolbar">').replace('</div></div><p id="collection-status"','</div></div></details><p id="collection-status"')
 
- (root/path).write_text(page(title,body).replace('<script type="module" src="public-content.js?v=alumni-heetae"></script>','<script type="module" src="'+('gallery-public.js?v=supplied-albums-v1' if kind=='gallery' else 'collections-public.js?v=20261201-simplified')+'"></script>'),encoding='utf-8')
+ (root/path).write_text(page(title,body).replace('<script type="module" src="public-content.js?v=alumni-heetae"></script>','<script type="module" src="'+('gallery-public.js?v=drive-gallery-v2' if kind=='gallery' else 'collections-public.js?v=20261201-simplified')+'"></script>'),encoding='utf-8')
