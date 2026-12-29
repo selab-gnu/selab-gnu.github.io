@@ -23,13 +23,15 @@ for(const e of data.entries.filter(e=>e.image.startsWith('assets/')))assert.equa
  await page.locator('#album-photos button').first().click();
  await page.waitForFunction(()=>{const i=document.querySelector('#viewer-image');return i.complete&&i.naturalWidth>0;});
  assert.equal(await page.locator('#viewer-position').innerText(),'1 / 19');
- await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#viewer-position').innerText(),'2 / 19');
+ await page.mouse.move(650,450);await page.mouse.wheel(0,-600);await page.waitForFunction(()=>Number(document.querySelector('#viewer-image').dataset.zoom)>1.5);const beforePan=await page.locator('#viewer-image').evaluate(e=>e.style.transform);await page.mouse.down();await page.mouse.move(750,500,{steps:5});await page.mouse.up();assert.notEqual(await page.locator('#viewer-image').evaluate(e=>e.style.transform),beforePan);await page.mouse.wheel(0,2000);await page.waitForFunction(()=>Number(document.querySelector('#viewer-image').dataset.zoom)===1);
+ await page.keyboard.press('ArrowRight');assert.equal(await page.locator('#viewer-position').innerText(),'2 / 19');assert.equal(await page.locator('#viewer-image').getAttribute('data-zoom'),'1');
  await page.keyboard.press('Space');assert.equal(await page.locator('#viewer-position').innerText(),'3 / 19');
  await page.keyboard.press('Escape');assert(!(await page.locator('#gallery-viewer').evaluate(e=>e.open)));
  await page.locator('#album-close').click();
  await page.locator('[data-language=en]').click();
  assert((await page.locator('.event-album h2').allTextContents()).some(s=>s.includes('MUM-T kickoff')));
- for(const width of [390,768,1440]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+ assert.equal(await page.locator('.site-masthead .language-switch').count(),1);assert.equal(await page.locator('header').evaluate(e=>e.getBoundingClientRect().height),0);
+ for(const width of [390,768,1440]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const align=await page.evaluate(()=>{const center=s=>{const b=document.querySelector(s).getBoundingClientRect();return b.y+b.height/2;};return Math.abs(center('.site-masthead form')-center('.site-masthead .language-switch'))<1});assert(align);}
  const decoded=await page.evaluate(async photos=>{for(const photo of photos){const img=new Image();img.src=photo.image;await img.decode();if(!img.naturalWidth)throw Error(photo.id);}return photos.length;},data.entries);
  assert.equal(await page.locator('.event-album h2').filter({hasText:'행사·촬영일 미확인'}).count(),0);assert.equal(data.entries.filter(e=>e.published===false).length,12);assert.equal(decoded,87);assert.deepEqual(errors,[]);
  console.log('PASS: 87 unique photos, local originals unchanged, 19/14 photo albums, confirmed folder dates, preserved cloud album, English/Korean, decoded JPGs, enlarge/Space/arrows/Esc, responsive widths; no writes.');

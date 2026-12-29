@@ -3,6 +3,9 @@ import {renderProfiles,splitLegacyMembers} from './member-profiles.js?v=alumni-h
 import {loadMemberEmails,supplementMemberEmails} from './member-emails.js';
 import {setupEmailPrivacy,protectEmails} from './email-privacy.js?v=20261215-at';
 setupLanguage();
+// Keep language selection in the same toolbar as navigation and global search.
+const toolbar=document.querySelector('.site-masthead'),languages=document.querySelector('.language-switch');
+if(toolbar&&languages)toolbar.append(languages);
 setupEmailPrivacy();
 const memberRoot=document.querySelector('.page-members .imported-content');
 if(memberRoot){

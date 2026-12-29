@@ -1,4 +1,14 @@
 /* Optional spacing pass. Remove this stylesheet to restore the prior layout. */
+.site>header:empty,body:not(.page-home) .site>header:empty{display:none}
+.site>.site-masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,240px) auto;align-items:center;gap:12px;padding-top:4px}
+.site>.site-masthead nav[aria-label="Main navigation"]{grid-column:1;grid-row:1;min-width:0;align-items:center;gap:4px}
+.site>.site-masthead nav[aria-label="Main navigation"] a{min-height:40px;display:flex;align-items:center;padding:6px 10px;font-size:14px}
+.site>.site-masthead form{grid-column:2;grid-row:1;width:100%;min-width:0;align-items:center;margin:0}
+.site>.site-masthead input,.site>.site-masthead form button{height:40px;margin:0;box-sizing:border-box}
+.site>.site-masthead .language-switch{grid-column:3;grid-row:1;height:40px;margin:0;align-items:center;box-sizing:border-box;gap:1px}
+.site>.site-masthead .language-switch button{min-height:30px;padding:3px 7px}
+@media(max-width:1000px){.site>.site-masthead{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.site>.site-masthead nav[aria-label="Main navigation"]{grid-column:1/-1;grid-row:1}.site>.site-masthead nav[aria-label="Main navigation"] a{font-size:13px;padding:6px 10px}.site>.site-masthead form{grid-column:1;grid-row:2}.site>.site-masthead .language-switch{grid-column:2;grid-row:2}}
+.page-gallery #viewer-image{transform-origin:center;touch-action:none;user-select:none;will-change:transform}
 .site{margin-top:8px;padding-top:14px}
 header{padding-bottom:8px}
 /* Interior pages retain language controls, without reserving a logo-sized header. */

@@ -1,5 +1,5 @@
 import {loadPaperTags,paperTags,tagBadges} from './publication-tags.js';
-import './site-enhancements.js?v=alumni-heetae';
+import './site-enhancements.js?v=toolbar-zoom-v1';
 import {setupPublicationFilters} from './publication-filters.js?v=20261201-simplified';
 // Search results link directly to a publication; every paper stays visible.
 function highlightPublication(){
