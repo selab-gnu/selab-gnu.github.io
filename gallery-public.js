@@ -1,4 +1,4 @@
-import {loadGalleryEntries} from './gallery-data.js?v=drive-gallery-v2';
+import {loadGalleryEntries} from './gallery-data.js?v=drive-gallery-v3';
 import {galleryAlbums} from './gallery-albums.js';
 import {getLanguage} from './i18n.js';
 const $=s=>document.querySelector(s),make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};

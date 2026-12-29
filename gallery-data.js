@@ -1,4 +1,4 @@
-// 갤러리 원본: data/갤러리_Gallery.json. 원본 사진은 assets/gallery/에 그대로 보관합니다.
+// 갤러리 원본: data/갤러리_Gallery.json. 사진은 assets/gallery/ 또는 승인된 GitHub Release 원본입니다.
 // 기존 Firebase 사진은 유지하며, 새 사진은 GitHub에서 관리합니다. 공개 DB에는 쓰지 않습니다.
 import {readEntries,sortEntries} from './collections.js';
 export async function loadGalleryEntries(){
