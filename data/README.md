@@ -26,6 +26,8 @@ entries에 기존 형식으로 추가하고 `assets/gallery/행사슬러그/phot
 같은 title/date가 하나의 앨범이며 ID 순서의 첫 사진이 대표 사진입니다.
 date는 정확한 행사일이면 YYYY-MM-DD, 연도만 확인되면 YYYY, 확인되지 않으면 빈 문자열로 둡니다.
 excludedCloudIds는 공개 목록·검색에서 제거한 기존 테스트 사진 ID입니다. 이 목록은 Firebase 원본 삭제와 별개입니다.
+`published: false`인 사진은 홈페이지와 통합검색에서 숨깁니다. 원본과 메타데이터는 보존합니다.
+보류된 12장의 위치와 재게시 순서는 [갤러리 보류 사진 안내](../docs/갤러리보류사진_GalleryHold.md)에 기록했습니다.
 용량이 큰 Drive 사진 원본은 GitHub Release `gallery-drive-originals-v1`에 보관하며 image에 해당 공개 주소를 기록합니다.
 GitHub 원본 다운로드는 허용하지만 홈페이지에는 사진 다운로드 버튼이나 원본 다운로드 링크를 만들지 않습니다.
 사진은 앨범/확대 보기로 표시합니다. 브라우저의 이미지 저장까지 차단되는 방식은 아닙니다.

@@ -1,4 +1,4 @@
-import {loadGalleryEntries} from './gallery-data.js?v=drive-gallery-v3';
+import {loadGalleryEntries} from './gallery-data.js?v=drive-gallery-v4';
 import {mergeNews} from './news-data.js';
 import {getLanguage,languageURL} from './i18n.js';
 import {loadPublicationImports,mergePublicationImports} from './publication-imports.js';

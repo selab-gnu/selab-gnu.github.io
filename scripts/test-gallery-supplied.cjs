@@ -15,8 +15,8 @@ for(const e of data.entries.filter(e=>e.image.startsWith('assets/')))assert.equa
   return route.fulfill({contentType:({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.png':'image/png'})[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});
  });
  await page.goto('http://localhost:8137/gallery.html?lang=ko');
- await page.waitForFunction(()=>document.querySelectorAll('.event-album').length===9);
- assert((await page.locator('#collection-status').innerText()).includes('88'));
+ await page.waitForFunction(()=>document.querySelectorAll('.event-album').length===8);
+ assert((await page.locator('#collection-status').innerText()).includes('76'));
  const card=page.locator('.event-album').filter({hasText:'국방기술품질원 교육'});
  await card.locator('.album-cover').click();assert.equal(await page.locator('#album-photos figure').count(),19);
  assert((await page.locator('#album-date').innerText()).includes('2024-02-19'));
@@ -31,6 +31,6 @@ for(const e of data.entries.filter(e=>e.image.startsWith('assets/')))assert.equa
  assert((await page.locator('.event-album h2').allTextContents()).some(s=>s.includes('MUM-T kickoff')));
  for(const width of [390,768,1440]){await page.setViewportSize({width,height:1000});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  const decoded=await page.evaluate(async photos=>{for(const photo of photos){const img=new Image();img.src=photo.image;await img.decode();if(!img.naturalWidth)throw Error(photo.id);}return photos.length;},data.entries);
- assert.equal(decoded,87);assert.deepEqual(errors,[]);
+ assert.equal(await page.locator('.event-album h2').filter({hasText:'행사·촬영일 미확인'}).count(),0);assert.equal(data.entries.filter(e=>e.published===false).length,12);assert.equal(decoded,87);assert.deepEqual(errors,[]);
  console.log('PASS: 87 unique photos, local originals unchanged, 19/14 photo albums, confirmed folder dates, preserved cloud album, English/Korean, decoded JPGs, enlarge/Space/arrows/Esc, responsive widths; no writes.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

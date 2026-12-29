@@ -6,8 +6,8 @@ export async function loadGalleryEntries(){
  const local=fetch(new URL('./data/갤러리_Gallery.json',import.meta.url),{cache:'no-cache'})
   .then(r=>{if(!r.ok)throw Error('Gallery manifest unavailable');return r.json();})
   .then(data=>{if(data.version!==1||!Array.isArray(data.entries))throw Error('Invalid gallery manifest');
-   excluded=new Set(data.excludedCloudIds||[]);
-   return data.entries.filter(e=>typeof e.id==='string'&&typeof e.title==='string'&&/^(?:\d{4}(?:-\d{2}-\d{2})?)?$/.test(e.date)&&typeof e.caption==='string'&&(/\.(?:jpg|png)$/.test(e.image))&&(/^assets\/gallery\/[a-z0-9-]+\/photo-\d+\.(?:jpg|png)$/.test(e.image)||/^https:\/\/github\.com\/selab-gnu\/selab-gnu\.github\.io\/releases\/download\/gallery-drive-originals-v1\/[a-z0-9-]+\.(?:jpg|png)$/.test(e.image)));});
+   excluded=new Set([...(data.excludedCloudIds||[]),...data.entries.filter(e=>e.published===false).map(e=>e.id)]);
+   return data.entries.filter(e=>e.published!==false&&typeof e.id==='string'&&typeof e.title==='string'&&/^(?:\d{4}(?:-\d{2}-\d{2})?)?$/.test(e.date)&&typeof e.caption==='string'&&(/\.(?:jpg|png)$/.test(e.image))&&(/^assets\/gallery\/[a-z0-9-]+\/photo-\d+\.(?:jpg|png)$/.test(e.image)||/^https:\/\/github\.com\/selab-gnu\/selab-gnu\.github\.io\/releases\/download\/gallery-drive-originals-v1\/[a-z0-9-]+\.(?:jpg|png)$/.test(e.image)));});
  let timer;
  try{
   const cloud=Promise.race([readEntries('gallery'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Gallery cloud timeout')),5000);})]);
