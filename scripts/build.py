@@ -86,4 +86,4 @@ for title,path,description,kind in [('News','news.html','연구실의 소식과 
 
  if kind=='gallery':body=body.replace('<div class="gallery-toolbar">','<details id="gallery-search-tools" class="page-search-tools"><summary><span data-lang="en">Search albums</span><span data-lang="ko" hidden>앨범 검색</span></summary><div class="gallery-toolbar">').replace('</div></div><p id="collection-status"','</div></div></details><p id="collection-status"')
 
- (root/path).write_text(page(title,body).replace('<script type="module" src="public-content.js?v=alumni-heetae"></script>','<script type="module" src="'+('gallery-public.js?v=drive-gallery-v4' if kind=='gallery' else 'collections-public.js?v=20261201-simplified')+'"></script>'),encoding='utf-8')
+ (root/path).write_text(page(title,body).replace('<script type="module" src="public-content.js?v=alumni-heetae"></script>','<script type="module" src="'+('gallery-public.js?v=gallery-clean-copy' if kind=='gallery' else 'collections-public.js?v=20261201-simplified')+'"></script>'),encoding='utf-8')
